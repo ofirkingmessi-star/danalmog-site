@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>דן אלמוג | עורך וידאו לבעלי עסקים</title>
+<meta name="description" content="דן אלמוג, עורך וידאו. עוזר לבעלי עסקים להפוך סרטונים ללקוחות: פרסומות, פרומו לעסק ותוכן לעמוד.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070b18">
+<meta property="og:type" content="website">
+<meta property="og:title" content="דן אלמוג | עורך וידאו לבעלי עסקים">
+<meta property="og:description" content="סרטונים שהופכים ללקוחות. העבודות של דן, ולמי הן נערכו.">
+<meta property="og:image" content="https://ofirkingmessi-star.github.io/danalmog-site/og.jpg">
+<meta property="og:url" content="https://ofirkingmessi-star.github.io/danalmog-site/">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tinos:wght@700&family=Heebo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== צבעים (לשנות כאן). 60: --bg, 30: --bg2/--line/--mute, 10: --acc (רק כפתורים והמילה "ללקוחות") ===== */
+:root{--bg:#070b18;--bg2:#101731;--card:#0c1226;--line:#25304f;--txt:#eef2fb;--mute:#b4c2e0;--dim:rgba(185,205,242,.42);--acc:#ffd33d;--acc-ink:#070b18;
+ --serif:Tinos,"Times New Roman",serif;--sans:Heebo,system-ui,sans-serif;
+ --h1:clamp(34px,9vw,72px);--h2:clamp(28px,7.5vw,48px);--h3:clamp(20px,5.4vw,26px);--tx:clamp(17px,4.4vw,19px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+html,body{background:var(--bg);color:var(--txt);font:400 var(--tx)/1.65 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:700}
+h2{font-size:var(--h2);line-height:1.1}h3{font-size:var(--h3);line-height:1.2}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sec{padding:72px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;font:700 17px var(--sans);text-decoration:none;border:0;cursor:pointer}
+.btn.p{background:var(--acc);color:var(--acc-ink)}
+.btn.s{color:var(--txt);text-decoration:underline;text-underline-offset:5px;min-height:46px;padding:0 6px}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--i,0)*.08s)}
+.js .rv.vis{opacity:1;transform:none}
+
+/* ===== הפתיחה: רשימת הלקוחות. כל שם נדלק בגלילה, והעבודה שלו מתנגנת מאחוריו ===== */
+#top{position:relative;height:calc(100svh + 150svh)}
+.hero{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden}
+.hbg{position:absolute;inset:0;background:#000 center/cover}
+.hbg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,24,.96) 0,rgba(7,11,24,.84) 28%,rgba(7,11,24,.8) 58%,rgba(7,11,24,.5) 72%,rgba(7,11,24,.97) 100%)}
+.hin{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:20px 20px 24px;max-width:1120px;margin:0 auto}
+.id{display:flex;align-items:center;gap:12px}
+.id img{width:46px;height:46px;border-radius:50%}
+.id b{display:block;font:800 19px/1.2 var(--sans)}.id small{display:block;font-size:14px;color:var(--mute)}
+.hero h1{font-size:var(--h1);line-height:1.12;margin-top:22px;max-width:15em}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.list{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.list button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:10px 0 11px;font:700 40px/1.08 var(--serif);color:var(--dim);transition:color .35s}
+.list button small{display:block;max-height:0;overflow:hidden;font:400 15px/1.45 var(--sans);color:var(--mute);transition:max-height .4s ease,margin .4s ease}
+.list li.on button{color:#fff}
+.list li.on button small{max-height:3em;margin-top:4px}
+.list button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:auto;padding-top:18px}
+.ctas .btn.p{flex:1 1 100%}
+.sub{font-size:15px;color:var(--mute);margin-top:8px}
+html:not(.js) #top{height:auto}html:not(.js) .hero{position:relative;height:auto;min-height:100svh}
+html:not(.js) .list li:first-child button{color:#fff}html:not(.js) .list li:first-child small{max-height:3em;margin-top:4px}
+@media(min-width:900px){
+ .hero{min-height:620px}
+ .hbg{inset:0 auto 0 0;width:min(46vw,calc((100svh - 64px)*9/16));margin:32px 6vw;height:calc(100svh - 64px)}
+ .hbg::after{background:none}
+ .hin{padding:44px 6vw 44px calc(6vw + 32px);margin:0;max-width:none;width:calc(100% - min(46vw,calc((100svh - 64px)*9/16)) - 6vw)}
+ .hero h1{font-size:var(--h2);max-width:17em}
+ .list button{font-size:clamp(44px,4.4vw,64px)}
+ .ctas .btn.p{flex:0 0 auto}
+}
+@media (prefers-reduced-motion:reduce){.list button,.list button small{transition:none}}
+
+/* ===== העבודות: כל סרטון עם מה שהוא היה צריך לעשות ===== */
+.lead{color:var(--mute);margin-top:14px;max-width:34em}
+.works{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;margin-top:34px}
+.wk .vb{position:relative;aspect-ratio:9/16;background:#000 center/cover}
+.wk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wk dl{margin-top:12px;font-size:14px;line-height:1.45}
+.wk dt{color:var(--mute);font-size:13px;margin-top:8px}
+.wk dt:first-child{margin-top:0}
+.wk dd{margin:0;font-weight:700}
+.wk dd.c{font:700 23px/1.15 var(--serif)}
+@media(min-width:900px){.works{grid-template-columns:repeat(4,1fr);gap:24px}.wk dl{font-size:15px}}
+
+/* ===== לפני ואחרי ===== */
+.ba{background:var(--bg2)}
+.ba .in{display:grid;gap:26px;align-items:center}
+.ba .vb{position:relative;width:min(100%,calc((100svh - 40px)*9/16));aspect-ratio:9/16;margin:0 auto;background:#000 center/cover}
+.ba video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(min-width:900px){.ba .in{grid-template-columns:1fr auto;gap:64px}.ba .vb{width:calc((100svh - 140px)*9/16)}}
+
+/* ===== הסיום: מכתב קצר והודעה שנבנית מהבחירות ===== */
+.end .in{display:grid;gap:34px}
+.letter .id{margin-bottom:18px}
+/* מכתב אישי: הלוגו כחותם שיושב על הקצה העליון של הדף */
+.note{position:relative;margin:58px 0 8px;padding:62px 22px 26px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.note .seal{position:absolute;top:0;right:50%;transform:translate(50%,-50%);width:92px;height:92px;border-radius:50%;box-shadow:0 0 0 8px var(--bg)}
+.letter .note p{color:var(--txt);margin-top:14px;font-size:var(--tx);line-height:1.75;max-width:none}
+.letter .note .n1{margin-top:0;text-align:center;font:700 var(--h3)/1.35 var(--serif)}
+.note .sign{display:flex;align-items:baseline;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.note .sign b{font:700 30px/1 var(--serif)}.note .sign small{font-size:14px;color:var(--mute)}
+.letter p{color:var(--mute);margin-top:12px;max-width:30em}
+.fb .ql{font:700 15px var(--sans);color:var(--mute);margin:18px 0 8px}
+.fb .ql:first-child{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.fc{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:46px;padding:10px 16px;cursor:pointer;font:700 16px var(--sans);color:var(--txt);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,box-shadow .2s}
+.fc:hover{background:rgba(255,255,255,.05)}
+.fc[aria-pressed="true"]{background:#1b2650;box-shadow:inset 0 0 0 2px #fff}
+.fc:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.box{margin-top:22px;padding:16px 18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.box small{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.box .msg{font-size:17px;line-height:1.6}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px}
+.send .btn.p{flex:1 1 auto}
+.ok{width:100%;min-height:1.4em;font-size:14px;color:var(--mute)}
+@media(min-width:900px){.end .in{grid-template-columns:1fr 1.1fr;gap:72px;align-items:start}}
+
+footer{border-top:1px solid var(--line);padding:26px 20px 104px;text-align:center;color:var(--mute);font-size:15px;line-height:1.7}
+footer a{color:var(--txt)}
+
+/* ===== כפתור בצד: תמיד על המסך, ופותח ישר הודעה לדן באינסטגרם ===== */
+.side{position:fixed;left:0;top:50%;z-index:30;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 9px;background:var(--acc);color:var(--acc-ink);text-decoration:none;font:800 15px var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.side span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.side svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.side:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div id="top">
+<section class="hero" id="hero" aria-label="דן אלמוג, עורך וידאו">
+ <div class="hbg" id="hbg" style="background-image:url({{IMG:h1}})"><video id="hv" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div>
+ <div class="hin">
+  <div class="id"><img src="{{IMG:logo}}" alt="הלוגו של דן אלמוג"><div><b>דן אלמוג</b><small>עורך וידאו</small></div></div>
+  <h1>אני עוזר לבעלי עסקים להפוך סרטונים <em>ללקוחות</em></h1>
+  <ul class="list" id="list">
+   <li class="on" data-i="0" data-v="v/h1.mp4" data-p="{{IMG:h1}}"><button type="button" aria-pressed="true">AK FIT<small>פרומו לסטודיו כושר. המטרה: שיקבעו פגישת ייעוץ</small></button></li>
+   <li data-i="1" data-v="v/h2.mp4" data-p="{{IMG:h2}}"><button type="button" aria-pressed="false">אור קדוש<small>פרסומת לקורס. המטרה: שילחצו על הקישור</small></button></li>
+   <li data-i="2" data-v="v/h3.mp4" data-p="{{IMG:h3}}"><button type="button" aria-pressed="false">בר ארבל<small>פרסומת לסוכנות סושיאל. המטרה: שישאירו פרטים</small></button></li>
+   <li data-i="3" data-v="v/h4.mp4" data-p="{{IMG:h4}}"><button type="button" aria-pressed="false">CREATORZ<small>מודעה לקהילת יוצרים. המטרה: קליק אחד על המודעה</small></button></li>
+  </ul>
+  <div class="ctas"><a class="btn p" href="#s5">שלחו לי הודעה</a><a class="btn s" href="#s1">לראות את העבודות</a></div>
+ </div>
+</section>
+</div>
+
+<section class="sec" id="s1" aria-labelledby="s1-t"><div class="wrap">
+ <h2 class="rv" id="s1-t">מה כל סרטון היה צריך לעשות</h2>
+ <p class="lead rv">כל עבודה נערכה בשביל פעולה אחת של הצופה. הסאונד נפתח מהנגן.</p>
+ <div class="works">
+  <article class="wk rv" style="--i:0"><div class="vb" style="background-image:url({{IMG:p1}})"><video controls playsinline preload="none" poster="{{IMG:p1}}" src="v/w1.mp4" aria-label="פרומו לסטודיו הכושר AK FIT"></video></div>
+   <dl><dt>הלקוח</dt><dd class="c">AK FIT</dd><dt>מה זה</dt><dd>פרומו לסטודיו כושר</dd><dt>המטרה</dt><dd>שיקבעו פגישת ייעוץ</dd><dt>מה עשיתי</dt><dd>כתוביות, גרפיקה, הדמיית האפליקציה</dd></dl></article>
+  <article class="wk rv" style="--i:1"><div class="vb" style="background-image:url({{IMG:p2}})"><video controls playsinline preload="none" poster="{{IMG:p2}}" src="v/w2.mp4" aria-label="פרסומת לקורס של אור קדוש"></video></div>
+   <dl><dt>הלקוח</dt><dd class="c">אור קדוש</dd><dt>מה זה</dt><dd>פרסומת לקורס</dd><dt>המטרה</dt><dd>שילחצו על הקישור</dd><dt>מה עשיתי</dt><dd>גרפיקה, אייקונים מונפשים, כתוביות</dd></dl></article>
+  <article class="wk rv" style="--i:2"><div class="vb" style="background-image:url({{IMG:p3}})"><video controls playsinline preload="none" poster="{{IMG:p3}}" src="v/w3.mp4" aria-label="פרסומת לסוכנות הסושיאל של בר ארבל"></video></div>
+   <dl><dt>הלקוח</dt><dd class="c">בר ארבל</dd><dt>מה זה</dt><dd>פרסומת לסוכנות סושיאל</dd><dt>המטרה</dt><dd>שישאירו פרטים</dd><dt>מה עשיתי</dt><dd>גרפיקה, כתוביות, מעברים</dd></dl></article>
+  <article class="wk rv" style="--i:3"><div class="vb" style="background-image:url({{IMG:p4}})"><video controls playsinline preload="none" poster="{{IMG:p4}}" src="v/w4.mp4" aria-label="מודעה לקהילת היוצרים CREATORZ"></video></div>
+   <dl><dt>הלקוח</dt><dd class="c">CREATORZ</dd><dt>מה זה</dt><dd>מודעה לקהילת יוצרים</dd><dt>המטרה</dt><dd>קליק אחד על המודעה</dd><dt>מה עשיתי</dt><dd>כתוביות, רשימה מונפשת</dd></dl></article>
+ </div>
+</div></section>
+
+<section class="sec ba" id="s2" aria-labelledby="s2-t"><div class="wrap in">
+ <div><h2 class="rv" id="s2-t">אותו צילום, אחרי עריכה</h2>
+ <p class="lead rv">הפרסומת של אור קדוש, משפט אחרי משפט: איך זה צולם, ואיך זה עלה.</p></div>
+ <div class="vb" style="background-image:url({{IMG:p5}})"><video id="sv" controls muted playsinline preload="none" poster="{{IMG:p5}}" src="v/w5.mp4" aria-label="לפני ואחרי: הצילום הגולמי של הפרסומת לצד הגרסה הערוכה"></video></div>
+</div></section>
+
+<section class="sec end" id="s5" aria-labelledby="s5-t"><div class="wrap in">
+ <div class="letter">
+  <h2 class="rv" id="s5-t">רוצים גם עריכה כזאת?</h2>
+  <article class="note rv" aria-label="מכתב אישי מדן">
+   <img class="seal" src="{{IMG:logo}}" alt="הלוגו של דן אלמוג">
+   <p class="n1">כל סרטון שמגיע אליי, אני עורך כאילו זה העסק שלי.</p>
+   <p>אני יודע כמה עבודה, כסף ולב אתם שמים בעסק. אז אני לא עוצר כשהסרטון נראה טוב. אני שואל מה הוא צריך לעשות בשבילכם, וממשיך לערוך עד שהוא עושה את זה.</p>
+   <p>מבחינתי אתם לא עוד פרויקט. אתם מקבלים ממני יחס אישי, ועריכה שאני גאה לשים עליה את השם שלי.</p>
+   <div class="sign"><b>דן</b><small dir="ltr">@danalmog.edit</small></div>
+  </article>
+  <p class="rv">אני זמין לפרויקטים. בחרו מה אתם צריכים ומתי, וההודעה אליי כבר כתובה.</p>
+ </div>
+ <div class="fb rv" id="fb">
+  <p class="ql" id="q1">מה אתם צריכים?</p>
+  <div class="row" role="group" aria-labelledby="q1"><button type="button" class="fc" data-q="s" data-v="0" data-t="אשמח לפרסומת לעסק שלי" aria-pressed="false">פרסומת לעסק</button><button type="button" class="fc" data-q="s" data-v="1" data-t="אשמח לסרטונים קבועים לעמוד" aria-pressed="false">סרטונים לעמוד</button><button type="button" class="fc" data-q="s" data-v="2" data-t="עוד לא ברור לי מה צריך" aria-pressed="false">עוד לא בטוח</button></div>
+  <p class="ql" id="q2">מתי?</p>
+  <div class="row" role="group" aria-labelledby="q2"><button type="button" class="fc" data-q="g" data-v="0" data-t="השבוע" aria-pressed="false">השבוע</button><button type="button" class="fc" data-q="g" data-v="1" data-t="החודש" aria-pressed="false">החודש</button><button type="button" class="fc" data-q="g" data-v="2" data-t="בלי לחץ" aria-pressed="false">בלי לחץ</button></div>
+  <div class="box"><small>ההודעה שתישלח</small><p class="msg" id="msg" aria-live="polite">היי דן, הגעתי מהאתר ואשמח לשמוע על עריכה לעסק שלי.</p></div>
+  <div class="send"><a class="btn p go" id="go" href="https://ig.me/m/danalmog.edit" target="_blank" rel="noopener">העתקה ושליחה באינסטגרם</a><p class="ok" id="ok" role="status" aria-live="polite"></p></div>
+ </div>
+</div></section>
+</main>
+<footer>דן אלמוג · עורך וידאו · <a href="https://www.instagram.com/danalmog.edit/" target="_blank" rel="noopener" dir="ltr">@danalmog.edit</a><br>נבנה על ידי Next Point</footer>
+<a class="side" href="https://ig.me/m/danalmog.edit" target="_blank" rel="noopener" aria-label="שליחת הודעה לדן באינסטגרם"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></svg><span>הודעה לדן</span></a>
+
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== הפתיחה: השם הפעיל לפי הגלילה (או לחיצה), והעבודה שלו מאחוריו ===== */
+var top=document.getElementById('top'),bg=document.getElementById('hbg'),hv=document.getElementById('hv'),
+    items=[].slice.call(document.querySelectorAll('#list li')),cur=-1,N=items.length;
+function setActive(i){if(i===cur)return;cur=i;
+ items.forEach(function(li,n){var on=n===i;li.classList.toggle('on',on);li.querySelector('button').setAttribute('aria-pressed',on)});
+ var li=items[i];bg.style.backgroundImage='url('+li.dataset.p+')';
+ if(!RM){hv.src=li.dataset.v;hv.play().catch(function(){})}}
+function prog(){var r=top.getBoundingClientRect(),t=r.height-innerHeight;return t>0?Math.max(0,Math.min(.999,-r.top/t)):0}
+function onScroll(){setActive(Math.floor(prog()*N))}
+items.forEach(function(li,n){li.querySelector('button').addEventListener('click',function(){
+ var t=top.offsetTop+(top.offsetHeight-innerHeight)*(n+.5)/N;scrollTo({top:t,behavior:RM?'auto':'smooth'});setActive(n)})});
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ===== הופעה בגלילה ===== */
+var els=document.querySelectorAll('.rv');
+if(!('IntersectionObserver' in window)||RM){els.forEach(function(e){e.classList.add('vis')})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})}
+
+/* ===== סרטונים: רק אחד מתנגן בכל פעם ===== */
+var vids=[].slice.call(document.querySelectorAll('.wk video, #sv'));
+vids.forEach(function(v){v.addEventListener('play',function(){vids.forEach(function(o){if(o!==v&&!o.paused)o.pause()})})});
+
+/* ===== לפני ואחרי: מתחיל לבד בלי קול בפעם הראשונה שהוא על המסך (מסמך 24 סעיף 7) ===== */
+var sv=document.getElementById('sv'),started=false,auto=false;
+sv.addEventListener('pause',function(){if(!auto)started=true;auto=false});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){
+ if(es[0].isIntersecting){if(!started&&!RM){started=true;sv.play().catch(function(){})}}
+ else if(!sv.paused&&!document.fullscreenElement){auto=true;sv.pause();started=false}},{threshold:.35}).observe(sv);
+
+/* ===== הסיום: ההודעה נבנית מהבחירות. אין וואטסאפ, אז הכפתור מעתיק ופותח הודעה באינסטגרם ===== */
+var DEF='היי דן, הגעתי מהאתר ואשמח לשמוע על עריכה לעסק שלי.',st={s:'',g:''},msg=document.getElementById('msg'),go=document.getElementById('go'),ok=document.getElementById('ok');
+function text(){if(!st.s&&!st.g)return DEF;var t='היי דן, הגעתי מהאתר.';if(st.s)t+=' '+st.s+'.';if(st.g)t+=' מתי: '+st.g+'.';return t+' אשמח לשמוע מה אפשר לעשות.'}
+[].forEach.call(document.querySelectorAll('.fc'),function(b){b.addEventListener('click',function(){
+ [].forEach.call(document.querySelectorAll('.fc[data-q="'+b.dataset.q+'"]'),function(o){o.setAttribute('aria-pressed',o===b)});
+ st[b.dataset.q]=b.dataset.t;msg.textContent=text()})});
+/* הכפתור בצד: מעתיק את ההודעה הכללית (מתחילה ב"הגעתי מהאתר") ופותח אינסטגרם */
+var sd=document.querySelector('.side');if(sd)sd.addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(DEF).catch(function(){})});
+go.addEventListener('click',function(){var t=text();
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){ok.textContent='ההודעה הועתקה. באינסטגרם רק מדביקים ושולחים.'},function(){ok.textContent='מעתיקים את ההודעה מהתיבה ושולחים באינסטגרם.'});
+ else ok.textContent='מעתיקים את ההודעה מהתיבה ושולחים באינסטגרם.'});
+
+})();
+</script>
+</body>
+</html>
