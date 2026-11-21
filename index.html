@@ -232,6 +232,8 @@ function text(){if(!st.s&&!st.g)return DEF;var t='היי דן, הגעתי מהא
 [].forEach.call(document.querySelectorAll('.fc'),function(b){b.addEventListener('click',function(){
  [].forEach.call(document.querySelectorAll('.fc[data-q="'+b.dataset.q+'"]'),function(o){o.setAttribute('aria-pressed',o===b)});
  st[b.dataset.q]=b.dataset.t;msg.textContent=text()})});
+/* הכפתור בצד: מעתיק את ההודעה הכללית (מתחילה ב"הגעתי מהאתר") ופותח אינסטגרם */
+var sd=document.querySelector('.side');if(sd)sd.addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(DEF).catch(function(){})});
 go.addEventListener('click',function(){var t=text();
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){ok.textContent='ההודעה הועתקה. באינסטגרם רק מדביקים ושולחים.'},function(){ok.textContent='מעתיקים את ההודעה מהתיבה ושולחים באינסטגרם.'});
  else ok.textContent='מעתיקים את ההודעה מהתיבה ושולחים באינסטגרם.'});
