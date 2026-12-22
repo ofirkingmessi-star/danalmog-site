@@ -117,6 +117,17 @@ h1 b{color:var(--word);font-weight:700}
 @media(prefers-reduced-motion:reduce){.card,.me{transition:none!important}}
 
 .in{max-width:1120px;margin:0 auto}
+.skip{position:absolute;right:-9999px;z-index:99}.skip:focus{right:16px;top:12px;background:#fff;color:#111;padding:10px 16px;outline:3px solid var(--acc)}
+main:focus{outline:0}
+/* עצירת התנועה: אותו כפתור בפתיחה, ליד דן ובלפני ואחרי. כל אחד עוצר את כל הדף */
+.pz{position:absolute;z-index:130;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(8,10,16,.72);box-shadow:0 0 0 1.5px rgba(255,255,255,.35);cursor:pointer}
+.pz::before{content:"";position:absolute;left:15px;top:14px;width:14px;height:16px;border:solid #fff;border-width:0 4px}
+.stopped .pz::before{left:16px;top:13px;width:0;height:0;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+.pz:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero .pz,.scene .pz{left:var(--s2);top:22px}.hero .pz{z-index:4}
+.bx{position:relative;width:min(100%,60svh);margin:var(--s3) auto 0}.bx .ba{width:100%;margin:0}
+.bx .pz{left:14px;bottom:16px}
+@media(prefers-reduced-motion:reduce){.pz{display:none}}
 h2{font-size:var(--h2);line-height:.95}
 /* 15 הפניות: המשפט, ומתחתיו לפני ואחרי עם קו שגוררים */
 .proof{padding:var(--s4) var(--s3) var(--s5);background:var(--bg);color:var(--ink)}
@@ -217,6 +228,7 @@ h2{font-size:var(--h2);line-height:.95}
 .msg{min-height:6.1em;color:var(--mute);line-height:1.5;margin-bottom:var(--s2)}.msg b{display:block;color:var(--ink)}
 .end .btn{width:100%}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:var(--s3) var(--s3) 96px;border-top:1px solid #1d2130;font-size:16px;color:var(--mute)}
+.draft{flex-basis:100%;font-size:15px}
 .foot b{color:var(--ink);margin-inline-end:auto}.foot a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
 @media(min-width:900px){.end .in{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s5);align-items:start}.me2{grid-column:1;grid-row:1;width:100%;max-width:380px}.word{grid-column:1;grid-row:2}.ask{grid-column:2;grid-row:1/3;align-self:center;margin:0}.msg{min-height:4.6em}}
 
@@ -262,26 +274,29 @@ h2{font-size:var(--h2);line-height:.95}
  .fade{background:linear-gradient(270deg,#080a10 44%,rgba(8,10,16,0) 62%)}
  .proof{padding:var(--s6) var(--s5)}
  .proof .in{display:grid;grid-template-columns:1fr auto;gap:var(--s5);align-items:center}
- .ba{width:min(38vw,64svh);margin:0}
+ .bx{width:min(38vw,64svh);margin:0}
  .big15{font-size:60px}
 }
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('p0')</script>
 </head>
 <body>
+<a class="skip" href="#main">דילוג לתוכן</a>
 <div class="intro" id="intro" aria-hidden="true"><div class="pain"><i style="--i:0"><span>כמה</span></i> <i class=hot style="--i:1"><span>פניות</span></i> <i style="--i:2"><span>הביא</span></i> <i style="--i:3"><span>הסרטון</span></i> <i style="--i:4"><span>האחרון</span></i> <i style="--i:5"><span>שלך?</span></i></div><div class="logo"><img src="img/logo.webp" width="900" height="900" alt=""></div></div>
 <header class="hero">
  <div class="name"><img src="img/logo-s.webp" width="56" height="56" alt="">דן אלמוג</div>
  <div class="wall" id="wall"><video id="wa" src="v/wall.mp4" poster="img/wall.jpg" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video><div class="live"><video id="ov" src="v/or.mp4" poster="img/or.jpg" muted loop playsinline preload="auto" aria-label="סרטון שדן ערך לאור קדוש"></video></div></div>
  <div class="fade"></div>
+ <button class="pz" type="button" data-pause aria-label="עצירת התנועה"></button>
  <button class="see" type="button" data-work="0"><i aria-hidden="true"></i>לראות עבודות</button>
  <div class="copy">
   <div class="txt"><div class="main"><h1><small class="pre"><span class="l" style="--i:0"><span>אני עורך ומביים</span></span></small><span class="l" style="--i:1"><span>סרטונים</span></span><br><span class="l" style="--i:2"><span>שמביאים <b>פניות</b></span></span><small><span class="l" style="--i:3"><span>לעסק שלך</span></span></small></h1></div></div>
   <a class="btn" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99.">לשלוח לדן הודעה בוואטסאפ</a>
  </div>
 </header>
-<main>
+<main id="main" tabindex="-1">
 <section class="scene b" id="scene">
+ <button class="pz" type="button" data-pause aria-label="עצירת התנועה"></button>
  <div class="stage" aria-hidden="true">
   <video id="wv" src="v/wall.mp4" muted loop playsinline preload="metadata" tabindex="-1" style="position:absolute;width:2px;height:2px;opacity:.01"></video>
   <canvas class="card" width="243" height="432" data-c="2" data-r="1" style="--x:-0.98;--y:-0.36;--z:0.05;--r:48deg;--t:0.00s;background-position:100% 50%"></canvas>
@@ -300,12 +315,14 @@ h2{font-size:var(--h2);line-height:.95}
 </section>
 <section class="proof" id="proof"><div class="in">
  <h2 class="big15">סרטון אחד שערכתי הביא <b>15 פניות</b> לבעל עסק</h2>
- <div class="ba" id="ba" role="slider" tabindex="0" aria-label="לפני ואחרי העריכה" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+ <div class="bx"><div class="ba" id="ba" role="slider" tabindex="0" aria-label="לפני ואחרי העריכה" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
   <canvas width="540" height="675"></canvas>
   <video id="bv" src="v/ba.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" style="position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01"></video>
   <span class="tg b">לפני</span><span class="tg a">אחרי</span>
   <div class="ln"><i></i></div>
+ </div>
   <button class="fl" type="button" data-work="0"><i aria-hidden="true"></i>הסרטון המלא, עם קול</button>
+  <button class="pz" type="button" data-pause aria-label="עצירת התנועה"></button>
  </div>
 </div>
 </section>
@@ -355,7 +372,7 @@ h2{font-size:var(--h2);line-height:.95}
   <p>אני רוצה לשמוע על העסק שלך, על הלקוחות, ועל מה שכבר ניסית. משם נמצא ביחד את הרעיון ונכתוב את התסריט. את העריכה אפשר להשאיר לי.</p>
   <p class="sig">דן</p>
  </div>
- <form class="ask" id="ask">
+ <div class="ask" id="ask" role="group" aria-label="הודעה לדן">
   <fieldset><legend>מה צריך?</legend><div>
    <label><input type="radio" name="a" value="אשמח לסרטון אחד לעסק שלי."><span>סרטון אחד</span></label>
    <label><input type="radio" name="a" value="אשמח לכמה סרטונים לעסק שלי."><span>כמה סרטונים</span></label>
@@ -366,10 +383,10 @@ h2{font-size:var(--h2);line-height:.95}
    <label><input type="radio" name="b" value="עדיין אין לי רעיון או צילום."><span>עוד כלום</span></label></div></fieldset>
   <p class="msg" aria-live="polite"><b>ההודעה שלך:</b> <span id="msg">היי דן, הגעתי מהאתר. אשמח לדבר על סרטון לעסק שלי.</span></p>
   <a class="btn" id="send" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99.">לשלוח לדן בוואטסאפ</a>
- </form>
+ </div>
 </div></section>
 </main>
-<footer class="foot"><img src="img/logo-s.webp" width="48" height="48" alt=""><b>דן אלמוג</b><a href="https://www.instagram.com/danalmog.edit" dir="ltr">@danalmog.edit</a><a href="mailto:danalmog4@gmail.com" dir="ltr">danalmog4@gmail.com</a><a href="info/">נגישות ופרטיות</a></footer>
+<footer class="foot"><img src="img/logo-s.webp" width="48" height="48" alt=""><b>דן אלמוג</b><a href="https://www.instagram.com/danalmog.edit" dir="ltr">@danalmog.edit</a><a href="mailto:danalmog4@gmail.com" dir="ltr">danalmog4@gmail.com</a><p class="draft">סקיצה שהכין Next Point. זה לא האתר הרשמי של העסק.</p></footer>
 <a class="wf off" id="wf" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." aria-label="לשלוח לדן הודעה בוואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>וואטסאפ</a>
 <!-- הצפייה בעבודות: מסך מלא, מחליקים למעלה בין הסרטונים. נפתח מהפתיחה, מהכרטיסים סביב דן ומה-15 -->
 <dialog class="vw" id="vw" aria-label="סרטונים שערכתי">
@@ -402,6 +419,18 @@ h2{font-size:var(--h2);line-height:.95}
   if(!RM)(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){var on=e.intersectionRatio>.05;(e.target.id==='scene'?[bg]:[o,wa]).forEach(function(v){if(v)on?play(v):v.pause()})})},{threshold:[0,.05,.3]});io.observe(document.querySelector('.hero'));io.observe(document.getElementById('scene'))})();
  }
 })();
+/* עצירת התנועה בכל הדף. הסרטונים במסך העבודות לא מושפעים, כי שם המבקר בחר לצפות */
+(function(){
+ var R=document.documentElement,B=[].slice.call(document.querySelectorAll('[data-pause]'));
+ var M=[['ov','.hero'],['wa','.hero'],['wv','#scene'],['bv','#ba'],['fv','#pan']].map(function(m){return[document.getElementById(m[0]),document.querySelector(m[1])]});
+ window.STOP=false;
+ M.forEach(function(m){m[0].addEventListener('play',function(){if(STOP)m[0].pause()})});
+ B.forEach(function(b){b.onclick=function(e){
+  e.stopPropagation();STOP=!STOP;R.classList.toggle('stopped',STOP);
+  B.forEach(function(x){x.setAttribute('aria-label',STOP?'הפעלת התנועה':'עצירת התנועה')});
+  M.forEach(function(m){var q=m[1].getBoundingClientRect();if(STOP)m[0].pause();else if(q.bottom>0&&q.top<innerHeight){var p=m[0].play();if(p)p.catch(function(){})}});
+ }});
+})();
 /* הסצנה: הכרטיסים מציירים את המשבצות מתוך סרטון הקיר, אז לא יורד שום סרטון נוסף */
 (function(){
  var S=document.getElementById('scene'),bg=document.getElementById('wv'),C=[].slice.call(S.querySelectorAll('.card')),orbit=S.classList.contains('b');
@@ -426,7 +455,7 @@ h2{font-size:var(--h2);line-height:.95}
  var last=0,skew=0,hold=false,pt=0; // נגיעה במסלול עוצרת אותו, כדי שיהיה קל לפגוע בסרטון
  S.querySelector('.stage').addEventListener('pointerdown',function(){hold=true});
  ['pointerup','pointercancel'].forEach(function(e){addEventListener(e,function(){hold=false})});
- function tick(now){if(!on)return;if(hold&&pt)skew+=now-pt;pt=now;if(now-last>38){paint();last=now}if(orbit)place(now);requestAnimationFrame(tick)}
+ function tick(now){if(!on)return;if((hold||window.STOP)&&pt)skew+=now-pt;pt=now;if(now-last>38){paint();last=now}if(orbit)place(now);requestAnimationFrame(tick)}
  new IntersectionObserver(function(e){
   var v=e[0].isIntersecting;
   if(v&&!on){on=true;var p=!RM&&bg.play();if(p)p.catch(function(){});if(orbit&&RM){t0=-9999;place(0);on=false}else if(!RM)requestAnimationFrame(tick)}
@@ -490,8 +519,9 @@ h2{font-size:var(--h2);line-height:.95}
 /* הסיום: כל בחירה מוסיפה משפט להודעה. בלי בחירה נשלחת הודעה כללית */
 (function(){
  var f=document.getElementById('ask'),m=document.getElementById('msg'),a=document.getElementById('send'),base=m.textContent;
- function build(){var x=f.elements.a.value,y=f.elements.b.value,t=x||y?'היי דן, הגעתי מהאתר. '+(x||'אשמח לדבר על סרטון לעסק שלי.')+(y?' '+y:''):base;m.textContent=t;a.href='https://wa.me/972553055738?text='+encodeURIComponent(t)}
- f.addEventListener('change',build);f.addEventListener('submit',function(e){e.preventDefault()});build();
+ function val(n){var e=f.querySelector('[name='+n+']:checked');return e?e.value:''}
+ function build(){var x=val('a'),y=val('b'),t=x||y?'היי דן, הגעתי מהאתר. '+(x||'אשמח לדבר על סרטון לעסק שלי.')+(y?' '+y:''):base;m.textContent=t;a.href='https://wa.me/972553055738?text='+encodeURIComponent(t)}
+ f.addEventListener('change',build);build();
 })();
 /* הצפייה בעבודות */
 (function(){
@@ -530,7 +560,7 @@ h2{font-size:var(--h2);line-height:.95}
  var w=document.getElementById('wall'),skip=false;
  addEventListener('pointerdown',function(){skip=R.classList.contains('p0')},true);
  document.querySelector('.hero').addEventListener('click',function(e){
-  if(skip||e.target.closest('.copy,.see'))return;
+  if(skip||e.target.closest('.copy,.see,.pz'))return;
   var b=w.getBoundingClientRect(),c=Math.floor((e.clientX-b.left)/b.width*3),r=Math.floor((e.clientY-b.top)/b.height*3);
   if(MAP[c+','+r]!==undefined)open(MAP[c+','+r]);
  });
