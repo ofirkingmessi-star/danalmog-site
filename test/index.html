@@ -130,31 +130,30 @@ h2{font-size:var(--h2);line-height:.95}
 .fl i{border:7px solid transparent;border-right:11px solid #fff;border-left:0}
 .fl:focus-visible{outline:3px solid #fff}
 
-/* התהליך: קו שנמשך עם הגלילה, מ-1 ל-3 ועד הכפתור. --g הוא כמה מהקו כבר צבוע */
-.flow{padding:var(--s3) var(--s3) var(--s5);background:var(--bg)}
+/* התהליך: תרשים במקום אחד. למעלה 1, 2, 3 עם קו שמתמלא, ומתחתיו השלב הפעיל. --g הוא כמה מהקו מלא */
+.flow{padding:var(--s4) var(--s3) var(--s5);background:var(--bg)}
 .flow .in{max-width:760px}
 .flow h2{font-size:clamp(38px,11.7vw,84px);line-height:.9;margin-bottom:var(--s3);white-space:nowrap}
-.path{position:relative;--n:46px}
-.path::before,.path::after{content:"";position:absolute;right:calc(var(--n)/2 - 2px);top:0;bottom:0;width:4px;border-radius:2px;background:#232838}
-.path::after{background:linear-gradient(var(--acc),var(--word));transform-origin:top;transform:scaleY(var(--g,1))}
-.path ol{list-style:none;margin:0;padding:0}
-.st{position:relative;z-index:1;display:grid;grid-template-columns:var(--n) 1fr clamp(112px,33vw,190px);column-gap:14px;padding-bottom:36px}
-.nm{width:var(--n);height:var(--n);border-radius:50%;display:grid;place-items:center;font:700 30px/1 Karantina,sans-serif;background:var(--acc);color:#fff;transition:background .3s,color .3s,box-shadow .3s}
-.st h3{font:700 clamp(32px,9.3vw,38px)/.95 Karantina,Heebo,sans-serif;padding-top:4px}
-.st:nth-child(3) h3{font-size:62px;color:var(--word);padding-top:0;line-height:.8}
-.st p{margin:var(--s1) 0 0;line-height:1.45;color:var(--mute)}
-.st .q{color:var(--ink);font-weight:700}
-.vz{position:relative;width:100%;aspect-ratio:3/5;border-radius:12px;overflow:hidden;background:#15171f;margin:0;align-self:start}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);--n:50px}
+.steps::before,.steps::after{content:"";position:absolute;top:calc(var(--n)/2 - 2px);right:16.67%;left:16.67%;height:4px;border-radius:2px;background:#232838}
+.steps::after{background:linear-gradient(270deg,var(--acc),var(--word));transform-origin:right;transform:scaleX(var(--g,0))}
+.steps button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 0 6px;border:0;background:none;color:var(--mute);font:700 clamp(23px,6.6vw,36px)/1 Karantina,Heebo,sans-serif;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .3s}
+.steps i{width:var(--n);height:var(--n);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:32px;background:#232838;color:var(--mute);transition:background .3s,color .3s,box-shadow .3s,transform .3s}
+.steps .done i{background:var(--acc);color:#fff}
+.steps .now{color:var(--ink)}.steps .now i{box-shadow:0 0 0 7px rgba(47,107,240,.25);transform:scale(1.08)}
+.steps button:last-child.now{color:var(--word)}
+.steps button:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:8px}
+.pan{display:grid;margin:var(--s2) 0 var(--s3);touch-action:pan-y}
+.st{grid-area:1/1;display:grid;grid-template-columns:1fr clamp(126px,37vw,230px);gap:var(--s2);align-items:center;padding:14px;border-radius:16px;background:#10131d;visibility:hidden;opacity:0;transform:translateX(-26px);transition:opacity .35s,transform .45s cubic-bezier(.16,.9,.25,1),visibility 0s .35s}
+.st.was{transform:translateX(26px)}
+.st.now{visibility:visible;opacity:1;transform:none;transition:opacity .35s,transform .45s cubic-bezier(.16,.9,.25,1)}
+.st p{margin:0;line-height:1.45;color:#c9cedb}
+.st .q{color:var(--ink);font:700 clamp(29px,8.4vw,48px)/1 Karantina,Heebo,sans-serif;margin-bottom:12px;text-wrap:balance}
+.vz{position:relative;width:100%;aspect-ratio:3/5;border-radius:10px;overflow:hidden;background:#1b1f2c;margin:0}
 .vz canvas{display:block;width:100%;height:100%;object-fit:cover}
-.say{display:flex;flex-direction:column;justify-content:center;height:100%;padding:6px 6px 30px;font-weight:700;font-size:16px;line-height:1.3;color:var(--ink);text-align:center}
-.vz figcaption{position:absolute;inset:auto 0 0;padding:14px 4px 6px;text-align:center;font-size:15px;font-weight:700;background:linear-gradient(transparent,rgba(8,10,16,.85))}
-.lit .st{transition:opacity .4s}
-.lit .st:not(.on){opacity:.32}
-.lit .st:not(.on) .nm{background:#232838;color:var(--mute)}
-.st.on .nm{box-shadow:0 0 0 6px rgba(47,107,240,.22)}
-.go{position:relative;z-index:1}
-.go .btn{width:100%}
-@media(min-width:900px){.path{--n:64px}.st{column-gap:var(--s4)}.nm{font-size:42px}.st h3{font-size:60px}.st:nth-child(3) h3{font-size:92px}.st p{font-size:20px}.go .btn{width:auto}.say{font-size:22px}}
+.say{display:flex;align-items:center;height:100%;padding:8px;font-weight:700;font-size:17px;line-height:1.35;color:var(--ink);text-align:center}
+.flow .btn{width:100%}
+@media(min-width:900px){.steps{--n:64px}.steps i{font-size:42px}.st{padding:var(--s3);gap:var(--s4)}.st p{font-size:20px}.say{font-size:22px;padding:18px}.flow .btn{width:auto}}
 
 /* כפתור צף: מופיע כשאין כפתור וואטסאפ אחר על המסך */
 .wf{position:fixed;z-index:20;left:16px;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;min-height:54px;padding:0 20px 0 18px;border-radius:27px;background:var(--acc);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.55);transition:transform .25s,opacity .25s}
@@ -247,21 +246,19 @@ h2{font-size:var(--h2);line-height:.95}
 </section>
 <section class="flow" id="flow"><div class="in">
  <h2>מרעיון לסרטון ב-3 שלבים</h2>
- <div class="path" id="path">
-  <ol>
-   <li class="st"><span class="nm" aria-hidden="true">1</span>
-    <div><h3>רעיון</h3><p class="q">אין לך מושג על מה לעשות סרטון?</p><p>עולים לשיחה, ומוצאים מה הלקוחות שלך צריכים לשמוע.</p></div>
-    <figure class="vz"><div class="say">"רוב האנשים פותחים איזשהו כלי של AI, מנסים 5 דקות, מתבלבלים, מתייאשים"</div><figcaption>המשפט</figcaption></figure></li>
-   <li class="st"><span class="nm" aria-hidden="true">2</span>
-    <div><h3>תסריט ובימוי</h3><p class="q">המילים נעלמות מול המצלמה?</p><p>כותבים את התסריט ביחד. בשיחה אני מסביר איך לעמוד, איך לדבר ואיך לצלם.</p></div>
-    <figure class="vz"><canvas width="360" height="640" data-half="0"></canvas><figcaption>הצילום</figcaption></figure></li>
-   <li class="st"><span class="nm" aria-hidden="true">3</span>
-    <div><h3>עריכה</h3><p class="q">גוללים לך הלאה אחרי שנייה?</p><p>כתוביות, אנימציה וסאונד הופכים את אותו משפט לסרטון שרוצים לראות עד הסוף.</p></div>
-    <figure class="vz"><canvas width="360" height="640" data-half="1"></canvas><figcaption>הסרטון</figcaption></figure></li>
-  </ol>
-  <div class="go"><a class="btn" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99.">להתחיל מהרעיון שלי</a></div>
-  <video id="fv" src="v/fl.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" style="position:absolute;width:2px;height:2px;opacity:.01"></video>
+ <div class="steps" id="steps">
+  <button type="button" aria-controls="s1"><i>1</i>רעיון</button><button type="button" aria-controls="s2"><i>2</i>תסריט ובימוי</button><button type="button" aria-controls="s3"><i>3</i>עריכה</button>
  </div>
+ <div class="pan" id="pan">
+  <div class="st now" id="s1"><div><p class="q">אין לך מושג על מה לעשות סרטון?</p><p>עולים לשיחה, ומוצאים מה הלקוחות שלך צריכים לשמוע.</p></div>
+   <figure class="vz"><div class="say">"רוב האנשים פותחים איזשהו כלי של AI, מנסים 5 דקות, מתבלבלים, מתייאשים"</div></figure></div>
+  <div class="st" id="s2"><div><p class="q">המילים נעלמות מול המצלמה?</p><p>כותבים את התסריט ביחד. בשיחה אני מסביר איך לעמוד, איך לדבר ואיך לצלם.</p></div>
+   <figure class="vz"><canvas width="360" height="640" data-half="0"></canvas></figure></div>
+  <div class="st" id="s3"><div><p class="q">גוללים לך הלאה אחרי שנייה?</p><p>כתוביות, אנימציה וסאונד הופכים את אותו משפט לסרטון שרוצים לראות עד הסוף.</p></div>
+   <figure class="vz"><canvas width="360" height="640" data-half="1"></canvas></figure></div>
+ </div>
+ <a class="btn" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99.">להתחיל מהרעיון שלי</a>
+ <video id="fv" src="v/fl.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" style="position:absolute;width:2px;height:2px;opacity:.01"></video>
 </div></section>
 </main>
 <a class="wf off" id="wf" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." aria-label="לשלוח לדן הודעה בוואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>וואטסאפ</a>
@@ -357,17 +354,24 @@ h2{font-size:var(--h2);line-height:.95}
  new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!on){on=true;v.play().catch(function(){});requestAnimationFrame(tick)}}else{on=false;v.pause()}},{threshold:.1}).observe(B);
  var h=new IntersectionObserver(function(e){if(e[0].isIntersecting){h.disconnect();hint()}},{threshold:.6});h.observe(B);
 })();
-/* התהליך: הקו מתקדם עם הגלילה, והשלב נדלק כשהקו מגיע למספר שלו */
+/* התהליך: השלבים מתחלפים לבד פעם אחת, 1 עד 3, ונעצרים על העריכה. לחיצה או החלקה עוברות לשליטת המבקר */
 (function(){
- var P=document.getElementById('path'),S=[].slice.call(P.querySelectorAll('.st')),v=document.getElementById('fv'),C=[].slice.call(P.querySelectorAll('canvas')),im=new Image(),on=false,q=false;
- var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var T=document.getElementById('steps'),B=[].slice.call(T.children),A=document.getElementById('pan'),S=[].slice.call(A.children),v=document.getElementById('fv'),C=[].slice.call(A.querySelectorAll('canvas')),im=new Image();
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,STEP=4500,cur=0,on=false,auto=!RM,t0=0,g=0; // STEP: כמה זמן כל שלב, באלפיות שנייה
  function draw(){var s=v.readyState>1&&!(v.paused&&v.currentTime===0)?v:im;if(s===im&&!im.naturalWidth)return;C.forEach(function(c){c.getContext('2d').drawImage(s,c.dataset.half*360,0,360,640,0,0,360,640)})}
  im.onload=draw;im.src='img/fl.jpg';
+ function fill(x){g=x;T.style.setProperty('--g',x.toFixed(4))}
+ function show(i){cur=i;B.forEach(function(b,k){b.className=(k<=i?'done ':'')+(k===i?'now':'');b.setAttribute('aria-pressed',k===i)});S.forEach(function(s,k){s.className='st'+(k===i?' now':k<i?' was':'')})}
+ function pick(i){if(i<0||i>2)return;auto=false;show(i);fill(i/2)}
+ show(0);fill(0);
+ B.forEach(function(b,i){b.onclick=function(){pick(i)}});
+ var x0=null;A.addEventListener('pointerdown',function(e){x0=e.clientX});addEventListener('pointerup',function(e){if(x0===null)return;var d=e.clientX-x0;x0=null;if(Math.abs(d)>40)pick(cur+(d>0?1:-1))});addEventListener('pointercancel',function(){x0=null});
  if(!('IntersectionObserver' in window))return;
- function line(){q=false;var b=P.getBoundingClientRect(),H=innerHeight,k=Math.max(0,Math.min(1,(H*.8-b.top)/b.height)),y=H*(.62+.26*k)-b.top;P.style.setProperty('--g',Math.max(0,Math.min(1,y/b.height)).toFixed(4));S.forEach(function(s){s.classList.toggle('on',y>=s.offsetTop+20)})}
- if(!RM){P.classList.add('lit');line();addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(line)}},{passive:true});addEventListener('resize',line)}
- var last=0;function tick(t){if(!on)return;if(t-last>30){draw();last=t}requestAnimationFrame(tick)}
- if(!RM)new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!on){on=true;v.play().catch(function(){});requestAnimationFrame(tick)}}else{on=false;v.pause()}}).observe(P);
+ var last=0,prev=0;
+ function tick(t){if(!on)return;if(t-last>30){draw();last=t}
+  if(auto){t0+=Math.min(60,t-prev);var p=Math.min(1,t0/STEP),k=Math.max(0,(p-.72)/.28);fill((cur+k*k*(3-2*k))/2);if(p===1){t0=0;show(cur+1);if(cur===2)auto=false}}
+  prev=t;requestAnimationFrame(tick)}
+ if(!RM)new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!on){on=true;v.play().catch(function(){});prev=performance.now();requestAnimationFrame(tick)}}else{on=false;v.pause()}},{threshold:.5}).observe(A);
  // הכפתור הצף מוסתר רק כשכפתור וואטסאפ אחר כבר על המסך
  var W=document.getElementById('wf'),vis=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.isIntersecting?'add':'delete'](e.target)});W.classList.toggle('off',vis.size>0)},{threshold:.4});
  [].forEach.call(document.querySelectorAll('.hero .btn,main .btn'),function(b){io.observe(b)});
