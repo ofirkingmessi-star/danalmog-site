@@ -56,6 +56,11 @@ h1,h2,.name,.num{font-family:Karantina,Heebo,sans-serif;font-weight:700}
 .fade::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,16,0) 26%,rgba(8,10,16,.9) 46%,#080a10 52%);transition:opacity .5s}
 .p0 .fade::after{opacity:0}
 .wall>video{transition:opacity .5s}.p1 .wall>video{opacity:.5}
+.wall{cursor:pointer}
+.see{position:absolute;z-index:3;left:50%;top:39%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border:0;border-radius:26px;background:var(--ink);color:var(--dark);font:700 18px/1 Heebo,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.see i{width:0;height:0;border:8px solid transparent;border-right:13px solid var(--dark);border-left:0}
+.see:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.p0 .see{visibility:hidden}.p1 .see{animation:in .4s .6s both}
 .wall.go{transition:transform .62s cubic-bezier(.6,0,.1,1)}
 .copy{position:absolute;z-index:3;right:0;left:0;bottom:0;padding:0 var(--s3) var(--s4)}
 h1{font-size:var(--h1);line-height:.86;letter-spacing:0}
@@ -71,7 +76,7 @@ h1 b{color:var(--word);font-weight:700}
 .stage{position:relative;width:var(--d);height:calc(var(--d)*1.3);margin:0 auto var(--s3);perspective:calc(var(--d)*2.6)}
 .stage::before{content:"";position:absolute;inset:-30% -90%;background:radial-gradient(closest-side,#14233f,rgba(8,10,16,0));opacity:.9}
 .me{position:absolute;left:0;top:calc(var(--d)*.1);width:100%;height:auto;z-index:50;-webkit-mask:linear-gradient(#000 78%,transparent 99%);mask:linear-gradient(#000 78%,transparent 99%)}
-.card{position:absolute;left:50%;top:calc(var(--d)*.65);width:calc(var(--d)*.33);aspect-ratio:9/16;margin:calc(var(--d)*-.293) 0 0 calc(var(--d)*-.165);border-radius:calc(var(--d)*.032);background:#15171f url(img/wall.jpg);background-size:313.4% 307.6%;box-shadow:0 12px 34px rgba(0,0,0,.55);will-change:transform}
+.card{cursor:pointer;position:absolute;left:50%;top:calc(var(--d)*.65);width:calc(var(--d)*.33);aspect-ratio:9/16;margin:calc(var(--d)*-.293) 0 0 calc(var(--d)*-.165);border-radius:calc(var(--d)*.032);background:#15171f url(img/wall.jpg);background-size:313.4% 307.6%;box-shadow:0 12px 34px rgba(0,0,0,.55);will-change:transform}
 .scene p{color:var(--mute);max-width:26em;margin:var(--s1) auto 0;line-height:1.5;text-wrap:balance}
 .scene h2,.scene p{position:relative;z-index:120}
 /* התהליך בשורה אחת, מימין לשמאל. העריכה גדולה כי היא העיקר אצל דן */
@@ -103,17 +108,40 @@ h2{font-size:var(--h2);line-height:.95}
 .proof h2{font-size:clamp(40px,12vw,64px)}
 .proof h2 b{color:var(--acc)}
 .proof .btn{border:0;width:100%;margin-top:var(--s3);font-family:inherit;cursor:pointer;background:var(--dark);box-shadow:none}
-.full15{border:0;padding:0;margin:auto;background:none;max-width:none;max-height:none}
-.full15::backdrop{background:rgba(8,10,16,.94)}
-.full15 video{display:block;height:min(80svh,160vw);aspect-ratio:9/16;max-width:92vw;background:#000;border-radius:12px}
-.full15 button{display:block;margin:0 auto 12px;min-height:44px;padding:0 24px;border:0;border-radius:6px;background:#262b3a;color:#fff;font:700 17px Heebo,sans-serif}
+
+.vw{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#000;color:var(--ink);overflow:hidden}
+.vw::backdrop{background:#000}
+.vw[open]{overscroll-behavior:contain}
+.rail{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;outline:0}
+.rail::-webkit-scrollbar{display:none}
+.sl{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;max-width:calc(100dvh*.5625);margin:0 auto}
+.sl video{width:100%;height:100%;object-fit:contain;object-position:50% 0;display:block;cursor:pointer}
+.cap{position:absolute;inset:auto 0 0;padding:var(--s6) var(--s3) var(--s3);background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.86) 40%,#000);pointer-events:none}
+.cap .btn{width:100%;pointer-events:auto;margin-top:var(--s2);min-height:54px}
+.cap h3{font:700 38px/1 Karantina,Heebo,sans-serif}
+.cap p{line-height:1.45;color:#dfe2ea}
+.res{display:inline-block;margin-bottom:var(--s1);padding:2px 12px;background:var(--ink);color:var(--dark);border-radius:4px}
+.pr{direction:ltr;position:absolute;inset:auto 0 0;height:3px;background:rgba(255,255,255,.2)}.pr i{display:block;height:100%;width:0;background:#fff}
+.ps{position:absolute;left:50%;top:40%;width:76px;height:76px;margin:-38px;border-radius:50%;background:rgba(0,0,0,.55);pointer-events:none;opacity:0;transition:opacity .15s}
+.ps::after{content:"";position:absolute;left:31px;top:23px;border:15px solid transparent;border-left:23px solid #fff;border-right:0}
+.sl.off .ps{opacity:1}
+.bar{position:absolute;z-index:2;inset:0 0 auto;display:flex;align-items:center;gap:12px;padding:12px var(--s2) 28px;background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,0));font-weight:700;text-shadow:0 1px 6px #000}
+.bar span+span{font-weight:400}
+#vx{margin-inline-start:auto;position:relative;width:48px;height:48px;border:0;border-radius:50%;background:rgba(0,0,0,.5);cursor:pointer}
+#vx::before,#vx::after{content:"";position:absolute;left:13px;top:23px;width:22px;height:2.5px;background:#fff;transform:rotate(45deg)}#vx::after{transform:rotate(-45deg)}
+.nx{position:absolute;z-index:2;left:var(--s2);bottom:168px;width:52px;height:52px;border:0;border-radius:50%;background:rgba(0,0,0,.5);cursor:pointer}
+.nx::after{content:"";position:absolute;left:19px;top:15px;width:13px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.vw.last .nx::after{transform:rotate(225deg);top:22px}
+.vw button:focus-visible,.cap .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 @media(min-width:900px){
+ .nx{bottom:50%;left:calc(50% - 28.125dvh - 76px)}
     .name{right:max(var(--s5),calc(50vw - 560px));top:var(--s4);font-size:38px}
  .copy{left:auto;right:max(var(--s5),calc(50vw - 560px));bottom:auto;top:50%;margin-top:-190px;width:44vw;max-width:540px;padding:0}
  .copy .btn{width:auto}
  .wall{--w:min(50vw,760px);left:27%;top:50%}
  .fade::after{display:none}
+ .see{left:27%;top:67%}
  .fade{background:linear-gradient(270deg,#080a10 44%,rgba(8,10,16,0) 62%)}
  .proof .in{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--s5);align-items:center}
  .d15{width:min(34vw,56svh);margin:0}
@@ -127,6 +155,7 @@ h2{font-size:var(--h2);line-height:.95}
  <div class="name">דן אלמוג</div>
  <div class="wall" id="wall"><video id="wa" src="v/wall.mp4" poster="img/wall.jpg" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video><div class="live"><video id="ov" src="v/pain.mp4" poster="img/pain-poster.jpg" muted playsinline preload="auto" aria-label="סרטון של אור קדוש: קודם הצילום הגולמי, ואז אחרי העריכה של דן"></video></div></div>
  <div class="fade"></div>
+ <button class="see" type="button" data-work="0"><i aria-hidden="true"></i>לראות עבודות</button>
  <div class="copy">
   <div class="txt"><div class="pain" aria-hidden="true"><i style="--i:0"><span>כמה</span></i> <i style="--i:1"><span>פניות</span></i> <i style="--i:2"><span>הביא</span></i> <i style="--i:3"><span>הסרטון</span></i> <i style="--i:4"><span>האחרון</span></i> <i style="--i:5"><span>שלך?</span></i></div><div class="main"><h1><small class="pre"><span class="l" style="--i:0"><span>אני עורך ומביים</span></span></small><span class="l" style="--i:1"><span>סרטונים</span></span><br><span class="l" style="--i:2"><span>שמביאים <b>פניות</b></span></span><small><span class="l" style="--i:3"><span>לעסק שלך</span></span></small></h1></div></div>
   <a class="btn" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99.">לשלוח לדן הודעה בוואטסאפ</a>
@@ -152,13 +181,27 @@ h2{font-size:var(--h2);line-height:.95}
 </section>
 <section class="proof" id="proof"><div class="in">
  <h2>סרטון אחד שערכתי הביא</h2>
- <button class="d15" type="button" data-full aria-label="15, לצפייה בסרטון המלא"><video id="v15" src="v/n15.mp4" muted loop playsinline preload="none" tabindex="-1"></video><svg class="cut15" viewBox="0 0 600 706" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd" d="M-6-6H606V712H-6ZM4.7 705.9V549.4H41.2V156.5H0.0L25.9 0.0H201.2V549.4H238.8V705.9ZM285.9 705.9V549.4H434.1Q440.0 549.4 440.0 543.5V405.9Q440.0 400.0 434.1 400.0H285.9V0.0H600.0V156.5H445.9V243.5H489.4Q538.8 243.5 569.4 273.5Q600.0 303.5 600.0 352.9V596.5Q600.0 645.9 569.4 675.9Q538.8 705.9 489.4 705.9Z"/></svg></button>
+ <button class="d15" type="button" data-work="0" aria-label="15, לצפייה בסרטון המלא"><video id="v15" src="v/n15.mp4" muted loop playsinline preload="none" tabindex="-1"></video><svg class="cut15" viewBox="0 0 600 706" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd" d="M-6-6H606V712H-6ZM4.7 705.9V549.4H41.2V156.5H0.0L25.9 0.0H201.2V549.4H238.8V705.9ZM285.9 705.9V549.4H434.1Q440.0 549.4 440.0 543.5V405.9Q440.0 400.0 434.1 400.0H285.9V0.0H600.0V156.5H445.9V243.5H489.4Q538.8 243.5 569.4 273.5Q600.0 303.5 600.0 352.9V596.5Q600.0 645.9 569.4 675.9Q538.8 705.9 489.4 705.9Z"/></svg></button>
  <div><h2><b>פניות</b> לבעל העסק</h2>
- <button class="btn" type="button" data-full>לצפות בסרטון המלא</button></div>
+ <button class="btn" type="button" data-work="0">לצפות בסרטון המלא</button></div>
 </div>
-<dialog class="full15" id="full" aria-label="הסרטון המלא"><button type="button" id="x15">לסגור</button><video id="pv" src="../v/w2.mp4" poster="img/or-poster.jpg" controls playsinline preload="none"></video></dialog>
 </section>
 </main>
+<!-- הצפייה בעבודות: מסך מלא, מחליקים למעלה בין הסרטונים. נפתח מהפתיחה, מהכרטיסים סביב דן ומה-15 -->
+<dialog class="vw" id="vw" aria-label="סרטונים שערכתי">
+ <div class="bar"><span>סרטונים שערכתי</span><span id="cnt" dir="ltr">1 / 4</span><button type="button" id="vx" aria-label="לסגור"></button></div>
+ <div class="rail" id="rail" tabindex="0">
+  <article class="sl"><video src="../v/w2.mp4" poster="img/k1.jpg" playsinline loop preload="none" aria-label="פרסומת לקורס AI"></video><i class="ps" aria-hidden="true"></i>
+   <div class="cap"><b class="res">15 פניות מהסרטון הזה</b><h3>פרסומת לקורס AI</h3><p>כתוביות, החלפת רקע ואייקונים מונפשים.</p><a class="btn" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A4%D7%A8%D7%A1%D7%95%D7%9E%D7%AA%20%D7%9C%D7%A7%D7%95%D7%A8%D7%A1%2C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99.">רוצה סרטון כזה לעסק שלי</a></div><div class="pr"><i></i></div></article>
+  <article class="sl"><video src="../v/w1.mp4" poster="img/k2.jpg" playsinline loop preload="none" aria-label="פרומו לסטודיו כושר"></video><i class="ps" aria-hidden="true"></i>
+   <div class="cap"><h3>פרומו לסטודיו כושר</h3><p>כתוביות, גרפיקה והדמיה של האפליקציה.</p><a class="btn" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A4%D7%A8%D7%95%D7%9E%D7%95%20%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%99%D7%95%20%D7%94%D7%9B%D7%95%D7%A9%D7%A8%2C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99.">רוצה סרטון כזה לעסק שלי</a></div><div class="pr"><i></i></div></article>
+  <article class="sl"><video src="../v/w3.mp4" poster="img/k3.jpg" playsinline loop preload="none" aria-label="פרסומת לסוכנות סושיאל"></video><i class="ps" aria-hidden="true"></i>
+   <div class="cap"><h3>פרסומת לסוכנות סושיאל</h3><p>כתוביות, גרפיקה מונפשת ומעברים.</p><a class="btn" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A4%D7%A8%D7%A1%D7%95%D7%9E%D7%AA%20%D7%9C%D7%A1%D7%95%D7%9B%D7%A0%D7%95%D7%AA%20%D7%94%D7%A1%D7%95%D7%A9%D7%99%D7%90%D7%9C%2C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99.">רוצה סרטון כזה לעסק שלי</a></div><div class="pr"><i></i></div></article>
+  <article class="sl"><video src="../v/w4.mp4" poster="img/k4.jpg" playsinline loop preload="none" aria-label="מודעה לקהילת יוצרים"></video><i class="ps" aria-hidden="true"></i>
+   <div class="cap"><h3>מודעה לקהילת יוצרים</h3><p>כתוביות ורשימה מונפשת.</p><a class="btn" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%95%D7%93%D7%A2%D7%94%20%D7%9C%D7%A7%D7%94%D7%99%D7%9C%D7%AA%20%D7%94%D7%99%D7%95%D7%A6%D7%A8%D7%99%D7%9D%2C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99.">רוצה סרטון כזה לעסק שלי</a></div><div class="pr"><i></i></div></article>
+ </div>
+ <button type="button" class="nx" id="nx" aria-label="הסרטון הבא"></button>
+</dialog>
 <script>
 (function(){
  var R=document.documentElement,o=document.getElementById('ov'),bg=document.getElementById('wv'),wa=document.getElementById('wa'),done=false,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -190,11 +233,6 @@ h2{font-size:var(--h2);line-height:.95}
    new IntersectionObserver(function(e){if(e[0].isIntersecting){play(q)}else q.pause()},{threshold:.1}).observe(q);
    var i15=new IntersectionObserver(function(e){if(e[0].isIntersecting){P.classList.remove('wait15');i15.disconnect()}},{threshold:.55});i15.observe(q)}
  }
- var D=document.getElementById('full'),pv=document.getElementById('pv');
- [].forEach.call(document.querySelectorAll('[data-full]'),function(b){b.onclick=function(){D.showModal();play(pv)}});
- document.getElementById('x15').onclick=function(){D.close()};
- D.onclick=function(e){if(e.target===D)D.close()};
- D.addEventListener('close',function(){pv.pause()});
 })();
 /* הסצנה: הכרטיסים מציירים את המשבצות מתוך סרטון הקיר, אז לא יורד שום סרטון נוסף */
 (function(){
@@ -204,20 +242,23 @@ h2{font-size:var(--h2);line-height:.95}
  if(!('IntersectionObserver' in window))return;
  if(!RM)S.classList.add('wait');
  var X=C.map(function(c){return c.getContext('2d')});
- function paint(){if(bg.readyState<2)return;C.forEach(function(c,i){X[i].drawImage(bg,c.dataset.c*288+3,c.dataset.r*498+3,264,474,0,0,c.width,c.height)})}
+ function paint(){if(bg.readyState<2)return;C.forEach(function(c,i){X[i].drawImage(bg,c.dataset.c*288+3,c.dataset.r*498+3,264,474,0,0,c.width,c.height);mark(X[i])})}
+ function mark(x){x.fillStyle='rgba(8,10,16,.55)';x.beginPath();x.arc(121,216,42,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.moveTo(108,194);x.lineTo(146,216);x.lineTo(108,238);x.fill()}
  function place(now){
   var d=S.querySelector('.stage').offsetWidth,k=Math.min(1,(now-t0)/1300);k=1-Math.pow(1-k,3);
   var sx=innerWidth<900?.86:1.25;
   C.forEach(function(c,i){
-   var a=i/C.length*6.2832+now/1000/TURN*6.2832+(1-k)*2.2,z=Math.cos(a),x=Math.sin(a);
+   var a=i/C.length*6.2832+(now-skew)/1000/TURN*6.2832+(1-k)*2.2,z=Math.cos(a),x=Math.sin(a);
    var s=(.86+.24*z)*(.4+.6*k);
    c.style.transform='translate('+(x*sx*d*k)+'px,'+((.1+z*TILT)*d*k)+'px) scale('+s+')';
    c.style.zIndex=z>0?60+Math.round(z*40):Math.round(40+z*30);
    c.style.opacity=k;c.style.filter=z<0?'brightness('+(1+z*.5).toFixed(2)+')':'none';
   });
  }
- var last=0;
- function tick(now){if(!on)return;if(now-last>38){paint();last=now}if(orbit)place(now);requestAnimationFrame(tick)}
+ var last=0,skew=0,hold=false,pt=0; // נגיעה במסלול עוצרת אותו, כדי שיהיה קל לפגוע בסרטון
+ S.querySelector('.stage').addEventListener('pointerdown',function(){hold=true});
+ ['pointerup','pointercancel'].forEach(function(e){addEventListener(e,function(){hold=false})});
+ function tick(now){if(!on)return;if(hold&&pt)skew+=now-pt;pt=now;if(now-last>38){paint();last=now}if(orbit)place(now);requestAnimationFrame(tick)}
  new IntersectionObserver(function(e){
   var v=e[0].isIntersecting;
   if(v&&!on){on=true;var p=!RM&&bg.play();if(p)p.catch(function(){});if(orbit&&RM){t0=-9999;place(0);on=false}else if(!RM)requestAnimationFrame(tick)}
@@ -226,6 +267,48 @@ h2{font-size:var(--h2);line-height:.95}
  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){t0=performance.now();S.classList.remove('wait');io.disconnect()}},{threshold:.35});
  io.observe(S.querySelector('.stage'));
  if(orbit&&!RM)C.forEach(function(c){c.style.opacity=0});
+})();
+/* הצפייה בעבודות */
+(function(){
+ var V=document.getElementById('vw'),L=document.getElementById('rail'),S=[].slice.call(L.children),cur=-1,was=[],R=document.documentElement;
+ // איזו עבודה יושבת בכל משבצת בקיר (עמודה, שורה): 0 קורס, 1 כושר, 2 סושיאל
+ var MAP={'0,0':2,'1,0':0,'2,0':1,'0,1':1,'1,1':0,'2,1':2,'0,2':0,'1,2':2,'2,2':1};
+ function vid(i){return S[i]&&S[i].querySelector('video')}
+ function show(i){
+  if(i===cur||!S[i])return;var o=vid(cur);if(o)o.pause();cur=i;
+  document.getElementById('cnt').textContent=(i+1)+' / '+S.length;V.classList.toggle('last',i===S.length-1);
+  var v=vid(i);S[i].classList.remove('off');v.currentTime=0;
+  var p=v.play();if(p)p.catch(function(){if(cur!==i||!V.open)return;v.muted=true;v.play().catch(function(){S[i].classList.add('off')})}); // אם הדפדפן חוסם קול
+  var n=vid(i+1);if(n)n.preload='auto';
+ }
+ function open(i){
+  was=[].filter.call(document.querySelectorAll('main video,.hero video'),function(v){return !v.paused});was.forEach(function(v){v.pause()});
+  V.showModal();R.style.overflow='hidden';cur=-1;L.scrollTop=i*L.clientHeight;show(i);history.pushState({vw:1},'');
+ }
+ V.addEventListener('close',function(){
+  R.style.overflow='';var v=vid(cur);if(v)v.pause();was.forEach(function(v){v.play().catch(function(){})});
+  if(history.state&&history.state.vw)history.back();
+ });
+ addEventListener('popstate',function(){if(V.open)V.close()}); // כפתור החזרה של הטלפון סוגר, ולא יוצא מהדף
+ document.getElementById('vx').onclick=function(){V.close()};
+ function go(i){L.scrollTo({top:i*L.clientHeight,behavior:'smooth'})}
+ document.getElementById('nx').onclick=function(){go(cur===S.length-1?0:cur+1)};
+ V.addEventListener('keydown',function(e){var d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();if(S[cur+d])go(cur+d)}});
+ var t;L.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){if(V.open)show(Math.round(L.scrollTop/L.clientHeight))},90)},{passive:true});
+ addEventListener('resize',function(){if(V.open&&cur>=0)L.scrollTop=cur*L.clientHeight});
+ S.forEach(function(s){var v=s.querySelector('video'),b=s.querySelector('.pr i');
+  v.addEventListener('click',function(){if(v.paused){v.play();s.classList.remove('off')}else{v.pause();s.classList.add('off')}});
+  v.addEventListener('timeupdate',function(){b.style.width=v.currentTime/v.duration*100+'%'})});
+ [].forEach.call(document.querySelectorAll('[data-work]'),function(b){b.addEventListener('click',function(){open(+b.dataset.work)})});
+ [].forEach.call(document.querySelectorAll('.card'),function(c){c.addEventListener('click',function(){open(MAP[c.dataset.c+','+c.dataset.r])})});
+ // הקיר בפתיחה. נגיעה בזמן האנימציה רק מדלגת עליה
+ var w=document.getElementById('wall'),skip=false;
+ addEventListener('pointerdown',function(){skip=R.classList.contains('p0')},true);
+ document.querySelector('.hero').addEventListener('click',function(e){
+  if(skip||e.target.closest('.copy,.see'))return;
+  var b=w.getBoundingClientRect(),c=Math.floor((e.clientX-b.left)/b.width*3),r=Math.floor((e.clientY-b.top)/b.height*3);
+  if(MAP[c+','+r]!==undefined)open(MAP[c+','+r]);
+ });
 })();
 </script>
 </body>
