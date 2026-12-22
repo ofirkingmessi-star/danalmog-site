@@ -178,6 +178,30 @@ h2{font-size:var(--h2);line-height:.95}
 .views img{flex:none;width:42%;max-width:240px;height:auto;border-radius:10px}
 .views p{line-height:1.4;color:var(--mute)}.views b{display:block;color:var(--ink);font-size:20px}
 
+/* סיום: כמה מילים מדן, ושתי בחירות שכותבות את ההודעה */
+.end{padding:var(--s4) var(--s3) var(--s5);background:linear-gradient(#0d1019,#0b1530 38%,var(--bg))}
+.end .in{max-width:1000px}
+.me2{width:min(74vw,330px);margin:0 auto;-webkit-mask:linear-gradient(#000 74%,transparent 98%);mask:linear-gradient(#000 74%,transparent 98%)}
+.me2 img{display:block;width:100%;height:auto}
+.word{position:relative;margin-top:-34px}
+.word h2{font-size:clamp(54px,16.4vw,92px);line-height:.88}
+.word p{margin-top:var(--s2);color:#d5d9e4}
+.word .sig{margin-top:var(--s1);font:700 34px/1 Karantina,Heebo,sans-serif;color:var(--ink)}
+.ask{margin-top:var(--s4)}
+.ask fieldset{border:0;padding:0;margin:0 0 var(--s3);min-width:0}
+.ask legend{padding:0;margin-bottom:12px;font:700 32px/1 Karantina,Heebo,sans-serif}
+.ask fieldset div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ask label{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ask input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ask label span{display:grid;place-items:center;min-height:56px;padding:4px;border:2px solid #36405c;border-radius:10px;font-weight:700;font-size:clamp(16px,4.3vw,18px);line-height:1.2;text-align:center;transition:background .15s,border-color .15s}
+.ask input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--dark)}
+.ask input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.msg{min-height:6.1em;color:var(--mute);line-height:1.5;margin-bottom:var(--s2)}.msg b{display:block;color:var(--ink)}
+.end .btn{width:100%}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:var(--s3) var(--s3) 96px;border-top:1px solid #1d2130;font-size:16px;color:var(--mute)}
+.foot b{color:var(--ink);margin-inline-end:auto}.foot a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:900px){.end .in{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s5);align-items:start}.me2{grid-column:1;grid-row:1;width:100%;max-width:380px}.word{grid-column:1;grid-row:2}.ask{grid-column:2;grid-row:1/3;align-self:center;margin:0}.msg{min-height:4.6em}}
+
 /* כפתור צף: מופיע כשאין כפתור וואטסאפ אחר על המסך */
 .wf{position:fixed;z-index:20;left:16px;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;min-height:54px;padding:0 20px 0 18px;border-radius:27px;background:var(--acc);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.55);transition:transform .25s,opacity .25s}
 .wf svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
@@ -299,7 +323,28 @@ h2{font-size:var(--h2);line-height:.95}
   </article>
   <div class="views"><img src="img/v73.webp" width="196" height="72" alt="73K צפיות, מתוך צילום מסך" loading="lazy"><p><b>73 אלף צפיות</b> בסרטון שערכתי לעסק בתחום ההשקעות</p></div>
 </div></section>
+<section class="end" id="end"><div class="in">
+ <div class="me2"><img src="img/dan.webp" width="820" height="807" alt="דן אלמוג" loading="lazy"></div>
+ <div class="word">
+  <h2>סרטון טוב מתחיל בשיחה</h2>
+  <p>אני רוצה לשמוע על העסק שלך, על הלקוחות, ועל מה שכבר ניסית. משם נמצא ביחד את הרעיון ונכתוב את התסריט. את העריכה אפשר להשאיר לי.</p>
+  <p class="sig">דן</p>
+ </div>
+ <form class="ask" id="ask">
+  <fieldset><legend>מה צריך?</legend><div>
+   <label><input type="radio" name="a" value="אשמח לסרטון אחד לעסק שלי."><span>סרטון אחד</span></label>
+   <label><input type="radio" name="a" value="אשמח לכמה סרטונים לעסק שלי."><span>כמה סרטונים</span></label>
+   <label><input type="radio" name="a" value="עוד לא ברור לי כמה סרטונים צריך, ואשמח להתייעץ."><span>עוד לא יודע</span></label></div></fieldset>
+  <fieldset><legend>מה כבר יש?</legend><div>
+   <label><input type="radio" name="b" value="יש לי רעיון, ועדיין אין צילום."><span>רק רעיון</span></label>
+   <label><input type="radio" name="b" value="הצילום כבר מוכן, וחסרה עריכה."><span>צילום מוכן</span></label>
+   <label><input type="radio" name="b" value="עדיין אין לי רעיון או צילום."><span>עוד כלום</span></label></div></fieldset>
+  <p class="msg" aria-live="polite"><b>ההודעה שלך:</b> <span id="msg">היי דן, הגעתי מהאתר. אשמח לדבר על סרטון לעסק שלי.</span></p>
+  <a class="btn" id="send" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99.">לשלוח לדן בוואטסאפ</a>
+ </form>
+</div></section>
 </main>
+<footer class="foot"><img src="img/logo-s.webp" width="48" height="48" alt=""><b>דן אלמוג</b><a href="https://www.instagram.com/danalmog.edit" dir="ltr">@danalmog.edit</a><a href="mailto:danalmog4@gmail.com" dir="ltr">danalmog4@gmail.com</a></footer>
 <a class="wf off" id="wf" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." aria-label="לשלוח לדן הודעה בוואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>וואטסאפ</a>
 <!-- הצפייה בעבודות: מסך מלא, מחליקים למעלה בין הסרטונים. נפתח מהפתיחה, מהכרטיסים סביב דן ומה-15 -->
 <dialog class="vw" id="vw" aria-label="סרטונים שערכתי">
@@ -414,9 +459,15 @@ h2{font-size:var(--h2);line-height:.95}
  if(!RM)new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!on){on=true;v.play().catch(function(){});requestAnimationFrame(tick)}}else{on=false;v.pause()}},{threshold:.5}).observe(A);
  // הכפתור הצף מוסתר רק כשכפתור וואטסאפ אחר כבר על המסך
  var W=document.getElementById('wf'),vis=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.isIntersecting?'add':'delete'](e.target)});W.classList.toggle('off',vis.size>0)},{threshold:.4});
- [].forEach.call(document.querySelectorAll('.hero .btn,main .btn'),function(b){io.observe(b)});
+ [].forEach.call(document.querySelectorAll('.hero .btn,main .btn,.ask fieldset'),function(b){io.observe(b)});
 })();
 [].forEach.call(document.querySelectorAll('.more'),function(b){b.onclick=function(){var o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'לסגור':'להמלצה המלאה'}});
+/* הסיום: כל בחירה מוסיפה משפט להודעה. בלי בחירה נשלחת הודעה כללית */
+(function(){
+ var f=document.getElementById('ask'),m=document.getElementById('msg'),a=document.getElementById('send'),base=m.textContent;
+ function build(){var x=f.elements.a.value,y=f.elements.b.value,t=x||y?'היי דן, הגעתי מהאתר. '+(x||'אשמח לדבר על סרטון לעסק שלי.')+(y?' '+y:''):base;m.textContent=t;a.href='https://wa.me/972553055738?text='+encodeURIComponent(t)}
+ f.addEventListener('change',build);f.addEventListener('submit',function(e){e.preventDefault()});build();
+})();
 /* הצפייה בעבודות */
 (function(){
  var V=document.getElementById('vw'),L=document.getElementById('rail'),S=[].slice.call(L.children),cur=-1,was=[],R=document.documentElement;
