@@ -49,6 +49,7 @@ h1 b{color:var(--acc);font-weight:700}
 .copy{transition:opacity .5s .35s,transform .5s .35s}
 .fade,.name{transition:opacity .5s .2s}
 .wall.go{transition:transform var(--back) cubic-bezier(.7,0,.15,1)}
+.still .copy,.still .fade,.still .name{transition:none}
 .intro .live{border-radius:0;box-shadow:none}
 .live{transition:border-radius .5s}
 
@@ -104,7 +105,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!scrollY)document.do
  function play(v){var p=v.play();if(p)p.catch(function(){})}
  function end(){ // המצב הסופי: הקיר במקום, והטקסט נכנס
   if(done)return;done=true;w.classList.add('go');w.style.transform='';R.classList.remove('intro');
-  setTimeout(function(){w.classList.remove('go')},900);
+  setTimeout(function(){w.classList.remove('go');R.classList.add('still')},1200); // גיבוי: הטקסט תמיד גלוי בסוף
  }
  if(R.classList.contains('intro')){
   var c=w.querySelector('.live').getBoundingClientRect(),W=innerWidth,H=innerHeight;
