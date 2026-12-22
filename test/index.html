@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#080a10">
+<meta property="og:title" content="דן אלמוג, סרטונים שמביאים פניות">
+<meta property="og:description" content="רעיון ועריכה לבעלי עסקים">
+<meta property="og:image" content="https://ofirkingmessi-star.github.io/danalmog-site/test/og.jpg">
+<meta property="og:url" content="https://ofirkingmessi-star.github.io/danalmog-site/test/">
 <title>דן אלמוג, סרטונים שמביאים פניות</title>
-<link rel="preload" as="image" href="img/open-poster.jpg">
+<link rel="preload" as="image" href="img/steps-poster.jpg">
 <style>
 @font-face{font-family:Karantina;font-weight:700;src:url(fonts/karantina-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA}
 @font-face{font-family:Karantina;font-weight:700;src:url(fonts/karantina-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
@@ -18,8 +22,6 @@
  --bg:#080a10;--ink:#f6f3ee;--mute:#b3b8c6;--paper:#f3efe8;--dark:#12141c;--acc:#2f6bf0;--word:#6f9bff;
  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px;
  --h1:clamp(60px,18vw,124px);--h2:clamp(40px,11vw,68px);--num:clamp(190px,58vw,340px);--tx:18px;
- --w:114vw;              /* רוחב קיר הסרטונים בטלפון */
- --back:.7s;             /* כמה זמן המצלמה מתרחקת */
 }
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:400 var(--tx)/1.65 Heebo,Arial,sans-serif;overflow-x:hidden}
@@ -30,28 +32,23 @@ h1,h2,.name,.num{font-family:Karantina,Heebo,sans-serif;font-weight:700}
 
 .hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden}
 .name{position:absolute;top:var(--s2);right:var(--s3);z-index:4;font-size:30px;line-height:1;text-shadow:0 1px 10px #080a10}
-/* הקיר: סרטון אחד עם 8 משבצות, ובאמצע הסרטון החי של אור */
-.wall{position:absolute;left:50%;top:29%;width:var(--w);aspect-ratio:846/1476;transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform}
-.wall>video{position:absolute;inset:0;width:100%;height:100%;opacity:.78}
-.live{position:absolute;left:34.04%;top:33.74%;width:31.91%;height:32.52%;border-radius:calc(var(--w)*.031);overflow:hidden;background:#222 url(img/open-poster.jpg) center/cover;box-shadow:0 10px 40px rgba(0,0,0,.6)}
-.live video{width:100%;height:100%;object-fit:cover;display:block}
-.fade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,16,.75) 0,rgba(8,10,16,0) 14%,rgba(8,10,16,0) 38%,rgba(8,10,16,.94) 57%,#080a10 64%)}
+/* הפתיחה: הסרטון של אור נערך שלב אחרי שלב, ולידו רשימת השלבים. --ch הוא גובה הסרטון */
+.cut{position:absolute;top:var(--s5);right:var(--s3);left:var(--s3);height:var(--ch);display:flex;justify-content:space-between;align-items:center;--ch:min(92vw,calc(100vh - 430px))}
+@supports(height:100svh){.cut{--ch:min(92vw,calc(100svh - 430px))}}
+.cut video{height:100%;aspect-ratio:9/16;object-fit:cover;display:block;border-radius:12px;background:#15171f}
+.steps{list-style:none;padding:0;font:700 clamp(27px,calc(var(--ch)*.088),46px)/1.32 Karantina,Heebo,sans-serif;color:#434a5c}
+.steps li{transition:color .12s}
+.steps li.on{color:var(--ink)}
+.steps li.now{animation:pop .32s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(1.35);color:var(--word)}100%{transform:none}}
+.snd{font:700 15px/1.2 Heebo,Arial,sans-serif;color:var(--ink);background:none;border:1px solid #5a6176;border-radius:6px;min-height:44px;padding:0 12px;margin-top:var(--s1);cursor:pointer}
+.snd:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .copy{position:absolute;z-index:3;right:0;left:0;bottom:0;padding:0 var(--s3) var(--s4)}
 h1{font-size:var(--h1);line-height:.86;letter-spacing:0}
 h1 small{display:block;font-size:.6em;color:var(--mute);line-height:1;margin-top:var(--s1)}
 h1 b{color:var(--word);font-weight:700}
 .copy p{color:var(--mute);margin:var(--s2) 0 var(--s3)}
 .copy .btn{width:100%}
-
-/* הפתיחה: מתחילים צמוד לסרטון, ואז מתרחקים. אפשר לשנות את המהירות ב---back */
-.intro .copy,.intro .fade,.intro .name{opacity:0}
-.intro .copy{transform:translateY(24px)}
-.copy{transition:opacity .5s .35s,transform .5s .35s}
-.fade,.name{transition:opacity .5s .2s}
-.wall.go{transition:transform var(--back) cubic-bezier(.7,0,.15,1)}
-.still .copy,.still .fade,.still .name{transition:none}
-.intro .live{border-radius:0;box-shadow:none}
-.live{transition:border-radius .5s}
 
 /* הסצנה: דן במרכז והסרטונים סביבו. כל המידות יחסיות ל---d, הרוחב של דן */
 .scene{position:relative;overflow:hidden;background:var(--bg);padding:var(--s5) var(--s3) var(--s6);text-align:center;--d:min(84vw,56vh);--sx:1}
@@ -79,27 +76,30 @@ h2{font-size:var(--h2);line-height:.95}
 .proof video{display:block;width:100%;max-width:420px;aspect-ratio:9/16;margin:0 auto;background:#000;border-radius:12px}
 
 @media(min-width:900px){
- :root{--w:min(50vw,760px)}
- .wall{left:27%;top:50%}
- .fade{background:linear-gradient(270deg,#080a10 44%,rgba(8,10,16,0) 62%,rgba(8,10,16,0) 100%)}
- .name{right:max(var(--s5),calc(50vw - 560px));top:var(--s4);font-size:38px}
+    .name{right:max(var(--s5),calc(50vw - 560px));top:var(--s4);font-size:38px}
  .copy{left:auto;right:max(var(--s5),calc(50vw - 560px));bottom:auto;top:50%;margin-top:-190px;width:44vw;max-width:540px;padding:0}
  .copy .btn{width:auto}
+ .cut{top:50%;transform:translateY(-50%);right:auto;left:max(var(--s5),calc(50vw - 560px));gap:var(--s4);--ch:min(78vh,660px)}
  .proof .in{display:grid;grid-template-columns:1fr 380px;gap:var(--s6);align-items:center}
 }
 </style>
-<script>
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!scrollY)document.documentElement.classList.add('intro')
-</script>
 </head>
 <body>
 <header class="hero">
  <div class="name">דן אלמוג</div>
- <div class="wall" id="wall">
-  <video id="wv" src="v/wall.mp4" poster="img/wall.jpg" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-  <div class="live"><video id="ov" src="v/open.mp4" poster="img/open-poster.jpg" muted loop playsinline preload="auto" aria-label="אותו רגע בסרטון של אור קדוש: קודם הצילום הגולמי, ואז אחרי העריכה של דן"></video></div>
+ <div class="cut">
+  <div>
+   <ol class="steps" id="steps" aria-label="שלבי העריכה">
+    <li class="on">צילום גולמי</li>
+    <li class="on" data-t="0.67">+ כתוביות</li>
+    <li class="on" data-t="1.6">+ רקע</li>
+    <li class="on" data-t="2.87">+ אנימציה</li>
+    <li class="on" data-t="4.14">+ סאונד</li>
+   </ol>
+   <button class="snd" id="snd" type="button" hidden>לשמוע את זה</button>
+  </div>
+  <video id="ov" src="v/steps.mp4" poster="img/steps-poster.jpg" muted loop playsinline preload="auto" aria-label="סרטון של אור קדוש נערך שלב אחרי שלב: צילום גולמי, כתוביות, רקע, אנימציה וסאונד"></video>
  </div>
- <div class="fade"></div>
  <div class="copy">
   <h1>סרטונים שמביאים <b>פניות</b><small>לעסק שלך</small></h1>
   <p>רעיון ועריכה לבעלי עסקים</p>
@@ -107,8 +107,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!scrollY)document.do
  </div>
 </header>
 <main>
-<section class="scene a" id="scene">
+<section class="scene b" id="scene">
  <div class="stage" aria-hidden="true">
+  <video id="wv" src="v/wall.mp4" muted loop playsinline preload="metadata" tabindex="-1" style="position:absolute;width:2px;height:2px;opacity:.01"></video>
   <canvas class="card" width="243" height="432" data-c="2" data-r="1" style="--x:-0.98;--y:-0.36;--z:0.05;--r:48deg;--t:0.00s;background-position:100% 50%"></canvas>
   <canvas class="card" width="243" height="432" data-c="0" data-r="1" style="--x:-0.98;--y:0.33;--z:0.05;--r:48deg;--t:0.06s;background-position:0% 50%"></canvas>
   <canvas class="card" width="243" height="432" data-c="2" data-r="0" style="--x:0.98;--y:-0.36;--z:0.05;--r:-48deg;--t:0.00s;background-position:100% 0%"></canvas>
@@ -133,32 +134,25 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!scrollY)document.do
 </main>
 <script>
 (function(){
- var R=document.documentElement,w=document.getElementById('wall'),o=document.getElementById('ov'),bg=document.getElementById('wv'),done=false;
- var CUT=1.3; // השנייה בסרטון שבה המצלמה מתחילה להתרחק
+ var o=document.getElementById('ov'),bg=document.getElementById('wv'),snd=document.getElementById('snd');
+ var L=[].slice.call(document.querySelectorAll('#steps [data-t]')),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function play(v){var p=v.play();if(p)p.catch(function(){})}
- function end(){ // המצב הסופי: הקיר במקום, והטקסט נכנס
-  if(done)return;done=true;w.classList.add('go');w.style.transform='';R.classList.remove('intro');
-  setTimeout(function(){w.classList.remove('go');R.classList.add('still')},1200); // גיבוי: הטקסט תמיד גלוי בסוף
- }
- if(R.classList.contains('intro')){
-  var c=w.querySelector('.live').getBoundingClientRect(),W=innerWidth,H=innerHeight;
-  var s=W<900?Math.max(W/c.width,H/c.height)*1.01:H/c.height,b=w.getBoundingClientRect();
-  var dx=W/2-(b.left+b.width/2),dy=H/2-(b.top+b.height/2);
-  w.style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) scale('+s+')';
-  var safe=setTimeout(end,2600); // אם הסרטון לא מתחיל, מדלגים
-  o.addEventListener('playing',function(){clearTimeout(safe);safe=setTimeout(end,2200)},{once:true});
-  (function tick(){if(done)return;if(o.currentTime>=CUT)return end();requestAnimationFrame(tick)})();
-  ['pointerdown','wheel','keydown','touchmove'].forEach(function(e){addEventListener(e,end,{once:true,passive:true})});
-  play(o);play(bg);
- }
+ // כל שלב נדלק בשנייה שכתובה ב-data-t שלו
+ function mark(){if(!o.paused)L.forEach(function(l){var on=o.currentTime>=+l.dataset.t;if(on&&!l.classList.contains('on'))l.classList.add('now');if(!on)l.classList.remove('now');l.classList.toggle('on',on)})}
+ function tick(){mark();if(!o.paused)requestAnimationFrame(tick)}
+ o.addEventListener('playing',function(){requestAnimationFrame(tick)});
+ o.addEventListener('timeupdate',mark);
+ snd.hidden=false;
+ snd.addEventListener('click',function(){ // עם קול מתחילים מההתחלה, כדי לשמוע את ההבדל
+  o.muted=!o.muted;if(!o.muted)o.currentTime=0;snd.textContent=o.muted?'לשמוע את זה':'להשתיק';play(o);
+ });
  // עוצרים את הסרטונים כשהם לא על המסך
  if('IntersectionObserver' in window){
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-   (function(){var vis={};var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id||'hero']=e.isIntersecting});vis.hero?play(o):o.pause();vis.hero||vis.scene?play(bg):bg.pause()});io.observe(document.querySelector('.hero'));io.observe(document.getElementById('scene'))})();
+  if(!RM)(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target.id==='scene'?bg:o;if(e.intersectionRatio>.15)play(v);else{v.pause();if(v===o&&!o.muted){o.muted=true;snd.textContent='לשמוע את זה'}}})},{threshold:[0,.15,.3]});io.observe(document.querySelector(".hero"));io.observe(document.getElementById('scene'))})();
   var p=document.getElementById('pv'),st=false,auto=false;
   p.addEventListener('pause',function(){if(!auto)st=true;auto=false});
   new IntersectionObserver(function(e){
-   if(e[0].isIntersecting){if(!st&&!matchMedia('(prefers-reduced-motion: reduce)').matches){st=true;play(p)}}
+   if(e[0].isIntersecting){if(!st&&!RM){st=true;play(p)}}
    else if(!p.paused&&!document.fullscreenElement){auto=true;p.pause();st=false}
   },{threshold:.35}).observe(p);
  }
