@@ -67,21 +67,19 @@ h1 b{color:var(--word);font-weight:700}
 .copy .btn{width:100%}
 
 /* הסצנה: דן במרכז והסרטונים סביבו. כל המידות יחסיות ל---d, הרוחב של דן */
-.scene{position:relative;overflow:hidden;background:var(--bg);padding:var(--s5) var(--s3) var(--s6);text-align:center;--d:min(84vw,56vh);--sx:1}
+.scene{position:relative;overflow:hidden;background:var(--bg);padding:var(--s2) var(--s3) var(--s4);text-align:center;--d:min(74vw,43svh);--sx:1}
 .stage{position:relative;width:var(--d);height:calc(var(--d)*1.3);margin:0 auto var(--s3);perspective:calc(var(--d)*2.6)}
 .stage::before{content:"";position:absolute;inset:-30% -90%;background:radial-gradient(closest-side,#14233f,rgba(8,10,16,0));opacity:.9}
 .me{position:absolute;left:0;top:calc(var(--d)*.1);width:100%;height:auto;z-index:50;-webkit-mask:linear-gradient(#000 78%,transparent 99%);mask:linear-gradient(#000 78%,transparent 99%)}
 .card{position:absolute;left:50%;top:calc(var(--d)*.65);width:calc(var(--d)*.33);aspect-ratio:9/16;margin:calc(var(--d)*-.293) 0 0 calc(var(--d)*-.165);border-radius:calc(var(--d)*.032);background:#15171f url(img/wall.jpg);background-size:313.4% 307.6%;box-shadow:0 12px 34px rgba(0,0,0,.55);will-change:transform}
-.scene p{color:var(--mute);max-width:26em;margin:var(--s2) auto 0}
+.scene p{color:var(--mute);max-width:26em;margin:var(--s1) auto 0;line-height:1.5;text-wrap:balance}
 .scene h2,.scene p{position:relative;z-index:120}
-/* התהליך: שלוש שורות, והעריכה גדולה מהשאר כי היא העיקר אצל דן */
-.way{position:relative;z-index:120;list-style:none;padding:0;max-width:560px;margin:var(--s5) auto 0;text-align:right}
-.way li{padding:var(--s3) 0;border-top:1px solid #262b3a}
-.way h3{font:700 44px/.95 Karantina,Heebo,sans-serif}
-.way p{margin:var(--s1) 0 0;max-width:none}
-.way .big{padding-bottom:0}
-.way .big h3{font-size:clamp(84px,25vw,124px);line-height:.8;color:var(--word)}
-.way .big p{color:var(--ink);margin-top:var(--s2)}
+/* התהליך בשורה אחת, מימין לשמאל. העריכה גדולה כי היא העיקר אצל דן */
+.way{position:relative;z-index:120;list-style:none;padding:0;max-width:560px;margin:var(--s3) auto 0;display:flex;align-items:center;gap:12px;font:700 30px/1 Karantina,Heebo,sans-serif;white-space:nowrap}
+.way li{display:flex;align-items:center;gap:12px}
+.way li+li{flex:1}
+.way li+li::before{content:"";flex:1;height:2px;min-width:10px;background:#39415a}
+.way .big{font-size:52px;color:var(--word)}
 .b .stage{height:calc(var(--d)*1.52)!important}
 /* אופציה א: קיר מסכים מעוקל שנפתח מאחוריו */
 .scene .card{transform:translate3d(calc(var(--x)*var(--sx)*var(--d)),calc(var(--y)*var(--d)),calc(var(--z)*var(--d))) rotateY(var(--r))}
@@ -89,15 +87,26 @@ h1 b{color:var(--word);font-weight:700}
 .a.wait .card{transform:translate3d(0,0,calc(var(--d)*-1.4)) rotateY(0deg);opacity:0}
 .a.wait .me,.b.wait .me{transform:translateY(24px) scale(.94);opacity:0}
 .me{transition:transform .7s cubic-bezier(.16,.9,.25,1),opacity .5s}
-@media(min-width:900px){.scene{--d:min(40vw,60vh);--sx:1.32}.stage{height:calc(var(--d)*1.22)}.scene.b{--d:min(36vw,47vh)}}
+@media(min-width:900px){.scene{--d:min(40vw,60vh);--sx:1.32}.stage{height:calc(var(--d)*1.22)}.scene.b{--d:min(36vw,40vh)}}
 @media(prefers-reduced-motion:reduce){.card,.me{transition:none!important}}
 
 .proof{background:var(--paper);color:var(--dark);padding:var(--s6) var(--s3)}
 .in{max-width:1120px;margin:0 auto}
-.num{font-size:var(--num);line-height:.72;letter-spacing:-.01em;margin-bottom:var(--s3)}
 h2{font-size:var(--h2);line-height:.95}
-.proof p{margin:var(--s2) 0 var(--s4);color:#4c4a48}
-.proof video{display:block;width:100%;max-width:420px;aspect-ratio:9/16;margin:0 auto;background:#000;border-radius:12px}
+/* הסרטון של אור בתוך הספרות: שכבה בצבע הנייר עם חור בצורת 15, שנסגרת על הסרטון */
+.proof{padding:var(--s5) var(--s3)}
+.d15{position:relative;display:block;width:min(100%,58svh);aspect-ratio:600/706;margin:var(--s3) auto;padding:0;border:0;background:#1a1c26 url(img/n15.jpg) center/cover;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.d15 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.cut15{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);fill:var(--paper);transition:opacity .7s .35s}
+.wait15 .cut15{opacity:0}
+.d15:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.proof h2{font-size:clamp(40px,12vw,64px)}
+.proof h2 b{color:var(--acc)}
+.proof .btn{border:0;width:100%;margin-top:var(--s3);font-family:inherit;cursor:pointer;background:var(--dark);box-shadow:none}
+.full15{border:0;padding:0;margin:auto;background:none;max-width:none;max-height:none}
+.full15::backdrop{background:rgba(8,10,16,.94)}
+.full15 video{display:block;height:min(80svh,160vw);aspect-ratio:9/16;max-width:92vw;background:#000;border-radius:12px}
+.full15 button{display:block;margin:0 auto 12px;min-height:44px;padding:0 24px;border:0;border-radius:6px;background:#262b3a;color:#fff;font:700 17px Heebo,sans-serif}
 
 @media(min-width:900px){
     .name{right:max(var(--s5),calc(50vw - 560px));top:var(--s4);font-size:38px}
@@ -106,9 +115,9 @@ h2{font-size:var(--h2);line-height:.95}
  .wall{--w:min(50vw,760px);left:27%;top:50%}
  .fade::after{display:none}
  .fade{background:linear-gradient(270deg,#080a10 44%,rgba(8,10,16,0) 62%)}
- .way{max-width:1000px;display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:var(--s5);align-items:end}
- .way li{border:0;padding:0}
- .proof .in{display:grid;grid-template-columns:1fr 380px;gap:var(--s6);align-items:center}
+ .proof .in{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--s5);align-items:center}
+ .d15{width:min(34vw,56svh);margin:0}
+ .proof .btn{width:auto}
 }
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('p0')</script>
@@ -138,21 +147,17 @@ h2{font-size:var(--h2);line-height:.95}
   <img class="me" src="img/dan.webp" alt="" width="820" height="807">
  </div>
  <h2>נעים להכיר, אני דן</h2>
- <p>עורך סרטונים לבעלי עסקים. מהרעיון הראשון ועד הסרטון המוכן, אנחנו עובדים ביחד.</p>
- <ol class="way">
-  <li><h3>רעיון</h3><p>מה אומרים, ולמי. סוגרים את זה עוד לפני שמצלמים.</p></li>
-  <li><h3>בימוי</h3><p>איך לעמוד, איך לדבר ואיך לצלם. אני מסביר הכול, גם למי שאף פעם לא הצטלם.</p></li>
-  <li class="big"><h3>עריכה</h3><p>הלב של העבודה שלי. כתוביות, רקעים, אנימציה וסאונד הופכים צילום פשוט לסרטון שרואים עד הסוף.</p></li>
- </ol>
+ <p>עורך סרטונים לבעלי עסקים. מהרעיון הראשון ועד סרטון שמביא לך פניות, אנחנו עובדים ביחד.</p>
+ <ol class="way"><li>רעיון</li><li>תסריט ובימוי</li><li class="big">עריכה</li></ol>
 </section>
-<section class="proof"><div class="in">
- <div>
-  <div class="num">15</div>
-  <h2>פניות מסרטון אחד</h2>
-  <p>זה הסרטון שערכתי לאור קדוש.</p>
- </div>
- <video id="pv" src="../v/w2.mp4" poster="img/or-poster.jpg" controls muted playsinline preload="none" aria-label="הסרטון המלא של אור קדוש, עם קול וכתוביות"></video>
-</div></section>
+<section class="proof" id="proof"><div class="in">
+ <h2>סרטון אחד שערכתי הביא</h2>
+ <button class="d15" type="button" data-full aria-label="15, לצפייה בסרטון המלא"><video id="v15" src="v/n15.mp4" muted loop playsinline preload="none" tabindex="-1"></video><svg class="cut15" viewBox="0 0 600 706" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd" d="M-6-6H606V712H-6ZM4.7 705.9V549.4H41.2V156.5H0.0L25.9 0.0H201.2V549.4H238.8V705.9ZM285.9 705.9V549.4H434.1Q440.0 549.4 440.0 543.5V405.9Q440.0 400.0 434.1 400.0H285.9V0.0H600.0V156.5H445.9V243.5H489.4Q538.8 243.5 569.4 273.5Q600.0 303.5 600.0 352.9V596.5Q600.0 645.9 569.4 675.9Q538.8 705.9 489.4 705.9Z"/></svg></button>
+ <div><h2><b>פניות</b> לבעל העסק</h2>
+ <button class="btn" type="button" data-full>לצפות בסרטון המלא</button></div>
+</div>
+<dialog class="full15" id="full" aria-label="הסרטון המלא"><button type="button" id="x15">לסגור</button><video id="pv" src="../v/w2.mp4" poster="img/or-poster.jpg" controls playsinline preload="none"></video></dialog>
+</section>
 </main>
 <script>
 (function(){
@@ -179,13 +184,17 @@ h2{font-size:var(--h2);line-height:.95}
  o.addEventListener('ended',function(){o.currentTime=1.75;play(o)});
  if('IntersectionObserver' in window){
   if(!RM)(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){var on=e.intersectionRatio>.05;(e.target.id==='scene'?[bg]:[o,wa]).forEach(function(v){if(v)on?play(v):v.pause()})})},{threshold:[0,.05,.3]});io.observe(document.querySelector('.hero'));io.observe(document.getElementById('scene'))})();
-  var p=document.getElementById('pv'),st=false,auto=false;
-  p.addEventListener('pause',function(){if(!auto)st=true;auto=false});
-  new IntersectionObserver(function(e){
-   if(e[0].isIntersecting){if(!st&&!RM){st=true;play(p)}}
-   else if(!p.paused&&!document.fullscreenElement){auto=true;p.pause();st=false}
-  },{threshold:.35}).observe(p);
+  // ה-15: הסרטון רץ, ואז השכבה נסגרת עליו ונשארות רק הספרות
+  var P=document.getElementById('proof'),q=document.getElementById('v15');
+  if(!RM){P.classList.add('wait15');
+   new IntersectionObserver(function(e){if(e[0].isIntersecting){play(q)}else q.pause()},{threshold:.1}).observe(q);
+   var i15=new IntersectionObserver(function(e){if(e[0].isIntersecting){P.classList.remove('wait15');i15.disconnect()}},{threshold:.55});i15.observe(q)}
  }
+ var D=document.getElementById('full'),pv=document.getElementById('pv');
+ [].forEach.call(document.querySelectorAll('[data-full]'),function(b){b.onclick=function(){D.showModal();play(pv)}});
+ document.getElementById('x15').onclick=function(){D.close()};
+ D.onclick=function(e){if(e.target===D)D.close()};
+ D.addEventListener('close',function(){pv.pause()});
 })();
 /* הסצנה: הכרטיסים מציירים את המשבצות מתוך סרטון הקיר, אז לא יורד שום סרטון נוסף */
 (function(){
