@@ -19,8 +19,8 @@
 <link rel="icon" href="img/icon.png">
 <link rel="preload" as="image" href="img/logo.webp">
 <style>
-@font-face{font-family:Karantina;font-weight:700;src:url(fonts/karantina-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA}
-@font-face{font-family:Karantina;font-weight:700;src:url(fonts/karantina-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:Heebo;font-weight:900;src:url(fonts/heebo-hebrew-900-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA}
+@font-face{font-family:Heebo;font-weight:900;src:url(fonts/heebo-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
 @font-face{font-family:Heebo;font-weight:400;src:url(fonts/heebo-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA}
 @font-face{font-family:Heebo;font-weight:400;src:url(fonts/heebo-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
 @font-face{font-family:Heebo;font-weight:700;src:url(fonts/heebo-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA}
@@ -28,24 +28,26 @@
 :root{
  --bg:#080a10;--ink:#f6f3ee;--mute:#b3b8c6;--paper:#f3efe8;--dark:#12141c;--acc:#2f6bf0;--word:#6f9bff;
  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px;
- --h1:clamp(60px,18vw,124px);--h2:clamp(40px,11vw,68px);--num:clamp(190px,58vw,340px);--tx:18px;
+ --tx:18px;
+ /* גופן הכותרות והגדלים כמו ב-almogedit.com. Ploni נטען רק בדומיין של דן (הרישיון), ובינתיים Heebo 900 */
+ --disp:PloniDisplay,Heebo,Arial,sans-serif;--h1:clamp(2.6rem,12.4vw,5.2rem);--h2:clamp(2.3rem,6vw,4.4rem);--h3:clamp(1.55rem,3.2vw,2.6rem);--q:clamp(1.15rem,2vw,1.6rem);
 }
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:400 var(--tx)/1.65 Heebo,Arial,sans-serif;overflow-x:hidden;overflow-x:clip}
-h1,h2,.name,.num{font-family:Karantina,Heebo,sans-serif;font-weight:700}
+h1,h2,h3,.name{font-family:var(--disp);font-weight:900;letter-spacing:-.012em}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 var(--s4);background:var(--acc);color:#fff;font-weight:700;font-size:18px;border-radius:6px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s}
 .btn:active,.btn:hover{transform:translateY(1px)}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 .hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden}
-.name{display:flex;align-items:center;gap:10px;position:absolute;top:var(--s2);right:var(--s3);z-index:4;font-size:30px;line-height:1;text-shadow:0 1px 10px #080a10}
+.name{display:flex;align-items:center;gap:10px;position:absolute;top:var(--s2);right:var(--s3);z-index:4;font-size:21px;line-height:1;text-shadow:0 1px 10px #080a10}
 .name img{width:56px;height:56px;display:block}
 .fade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,16,.7) 0,rgba(8,10,16,0) 14%,rgba(8,10,16,0) 36%,rgba(8,10,16,.93) 57%,#080a10 66%)}
 /* האנימציה המוקדמת: שאלה, לוגו, והמצלמה נכנסת לתוך הלוגו */
 .intro{display:none;position:fixed;inset:0;z-index:30;background:#04060b;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,5svh,52px);padding:var(--s3);overflow:hidden;cursor:pointer}
 .p0 .intro,.p1 .intro{display:flex}
 .p2 .intro{display:none!important}
-.pain{position:relative;z-index:2;text-align:center;font:700 clamp(54px,16.5vw,104px)/.95 Karantina,Heebo,sans-serif;color:var(--ink);max-width:7.2em;text-wrap:balance}
+.pain{position:relative;z-index:2;text-align:center;font:900 clamp(2.6rem,12vw,5.2rem)/1.04 var(--disp);color:var(--ink);max-width:8.4em;text-wrap:balance}
 .pain .hot{color:var(--word)}
 .logo{position:relative;width:min(66vw,40svh);aspect-ratio:1;transform-origin:39% 46%;will-change:transform}
 .logo img{display:block;width:100%;height:100%}
@@ -84,11 +86,11 @@ h1,h2,.name,.num{font-family:Karantina,Heebo,sans-serif;font-weight:700}
 .see:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .p0 .see{visibility:hidden}.p1 .see{animation:in .35s .8s both}
 .copy{position:absolute;z-index:3;right:0;left:0;bottom:0;padding:0 var(--s3) var(--s4)}
-h1{font-size:var(--h1);line-height:.86;letter-spacing:0}
-h1 small{display:block;font-size:.6em;color:var(--mute);line-height:1;margin-top:var(--s1)}
+h1{font-size:var(--h1);line-height:1.02}
+h1 small{display:block;font-size:.56em;color:var(--mute);line-height:1;margin-top:var(--s1)}
 h1 .pre{margin:0 0 var(--s1)}
 .main{margin-bottom:var(--s4)}
-h1 b{color:var(--word);font-weight:700}
+h1 b{color:var(--word);font-weight:inherit}
 .copy p{color:var(--mute);margin:var(--s2) 0 var(--s3)}
 .copy .btn{width:100%}
 
@@ -102,11 +104,11 @@ h1 b{color:var(--word);font-weight:700}
 .scene p strong{color:var(--ink)}
 .scene h2,.scene p{position:relative;z-index:120}
 /* התהליך בשורה אחת, מימין לשמאל. העריכה גדולה כי היא העיקר אצל דן */
-.way{position:relative;z-index:120;list-style:none;padding:0;max-width:560px;margin:var(--s3) auto 0;display:flex;align-items:center;gap:12px;font:700 30px/1 Karantina,Heebo,sans-serif;white-space:nowrap}
+.way{position:relative;z-index:120;list-style:none;padding:0;max-width:560px;margin:var(--s3) auto 0;display:flex;align-items:center;gap:12px;font:900 18px/1.1 var(--disp);white-space:nowrap}
 .way li{display:flex;align-items:center;gap:12px}
 .way li+li{flex:1}
 .way li+li::before{content:"";flex:1;height:2px;min-width:10px;background:#39415a}
-.way .big{font-size:52px;color:var(--word)}
+.way .big{font-size:34px;color:var(--word)}
 .b .stage{height:calc(var(--d)*1.52)!important}
 /* אופציה א: קיר מסכים מעוקל שנפתח מאחוריו */
 .scene .card{transform:translate3d(calc(var(--x)*var(--sx)*var(--d)),calc(var(--y)*var(--d)),calc(var(--z)*var(--d))) rotateY(var(--r))}
@@ -133,11 +135,11 @@ main:focus{outline:0}
 .bx{position:relative;width:min(100%,60svh);margin:var(--s3) auto 0}.bx .ba{width:100%;margin:0}
 .bx .pz{left:14px;bottom:16px}
 @media(prefers-reduced-motion:reduce){.pz{display:none}}
-h2{font-size:var(--h2);line-height:.95}
+h2{font-size:var(--h2);line-height:1.02}
 /* 15 הפניות: המשפט, ומתחתיו לפני ואחרי עם קו שגוררים */
 .proof{padding:var(--s4) var(--s3) var(--s5);background:var(--bg);color:var(--ink)}
-.big15{font:700 clamp(34px,10.4vw,52px)/1 Karantina,Heebo,sans-serif}
-.big15 b{display:block;font-size:clamp(128px,40vw,230px);line-height:.8;color:var(--word);margin:.09em 0 .1em;white-space:nowrap}
+.big15{font:900 clamp(1.7rem,7.6vw,2.6rem)/1.08 var(--disp)}
+.big15 b{display:block;font-size:clamp(4rem,21.5vw,7.4rem);line-height:1;color:var(--word);margin:.04em 0 .06em;white-space:nowrap}
 .ba{position:relative;width:min(100%,60svh);aspect-ratio:4/5;margin:var(--s3) auto 0;border-radius:14px;overflow:hidden;background:#15171f;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .ba canvas{display:block;width:100%;height:100%}
 .ln{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
@@ -156,13 +158,13 @@ h2{font-size:var(--h2);line-height:.95}
 .flow{padding:0 var(--s3);background:var(--bg);height:230vh;height:230svh} /* 130 מתוכם הם הגלילה שמקדמת את השלבים */
 .flow .in{max-width:760px;position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center}
 @media(max-height:560px){.flow{height:auto;padding-block:var(--s4)}.flow .in{position:static;height:auto}}
-.flow h2{font-size:clamp(38px,11.7vw,58px);line-height:.95;margin-bottom:var(--s3);text-wrap:balance}
-.flow h2 small{display:block;margin-top:10px;font-size:.62em;line-height:1;color:var(--mute)}
+.flow h2{font-size:clamp(1.9rem,8vw,3.1rem);line-height:1.05;margin-bottom:var(--s3);text-wrap:balance}
+.flow h2 small{display:block;margin-top:10px;font-size:.6em;line-height:1.1;color:var(--mute)}
 .steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);--n:50px}
 .steps::before,.steps::after{content:"";position:absolute;top:calc(var(--n)/2 - 2px);right:16.67%;left:16.67%;height:4px;border-radius:2px;background:#232838}
 .steps::after{background:linear-gradient(270deg,var(--acc),var(--word));transform-origin:right;transform:scaleX(var(--g,0))}
-.steps button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 0 6px;border:0;background:none;color:var(--mute);font:700 clamp(23px,6.6vw,36px)/1 Karantina,Heebo,sans-serif;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .3s}
-.steps i{width:var(--n);height:var(--n);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:32px;background:#232838;color:var(--mute);transition:background .3s,color .3s,box-shadow .3s,transform .3s}
+.steps button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 0 6px;border:0;background:none;color:var(--mute);font:900 clamp(1rem,4.2vw,1.5rem)/1.1 var(--disp);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .3s}
+.steps i{width:var(--n);height:var(--n);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px;background:#232838;color:var(--mute);transition:background .3s,color .3s,box-shadow .3s,transform .3s}
 .steps .done i{background:var(--acc);color:#fff}
 .steps .now{color:var(--ink)}.steps .now i{box-shadow:0 0 0 7px rgba(47,107,240,.25);transform:scale(1.08)}
 .steps button:last-child.now{color:var(--word)}
@@ -172,20 +174,20 @@ h2{font-size:var(--h2);line-height:.95}
 .st.was{transform:translateX(26px)}
 .st.now{visibility:visible;opacity:1;transform:none;transition:opacity .35s,transform .45s cubic-bezier(.16,.9,.25,1)}
 .st p{margin:0;line-height:1.45;color:#c9cedb}
-.st .q{color:var(--ink);font:700 clamp(29px,8.4vw,48px)/1 Karantina,Heebo,sans-serif;margin-bottom:12px;text-wrap:balance}
+.st .q{color:var(--ink);font:900 clamp(1.3rem,5.4vw,2.1rem)/1.08 var(--disp);margin-bottom:12px;text-wrap:balance}
 .vz{position:relative;width:100%;aspect-ratio:3/5;border-radius:10px;overflow:hidden;background:#1b1f2c;margin:0}
 .vz canvas{display:block;width:100%;height:100%;object-fit:cover}
 .say{display:flex;align-items:center;height:100%;padding:8px;font-weight:700;font-size:17px;line-height:1.35;color:var(--ink);text-align:center}
 .flow .btn{width:100%}
-@media(min-width:900px){.steps{--n:64px}.steps i{font-size:42px}.st{padding:var(--s3);gap:var(--s4)}.st p{font-size:20px}.say{font-size:22px;padding:18px}.flow .btn{align-self:flex-start}.st{grid-template-columns:1fr min(230px,23svh)}}
+@media(min-width:900px){.steps{--n:64px}.steps i{font-size:28px}.st{padding:var(--s3);gap:var(--s4)}.st p{font-size:20px}.say{font-size:22px;padding:18px}.flow .btn{align-self:flex-start}.st{grid-template-columns:1fr min(230px,23svh)}}
 
 /* המלצות: המשפט החזק בענק, מי אמר, והטקסט המלא בלחיצה */
 .says{padding:var(--s5) var(--s3);background:#0d1019}
 .says .in{max-width:900px}
-.says h2{color:var(--mute);font-size:clamp(34px,10vw,56px)}
+.says h2{color:var(--mute);font-size:var(--h3)}
 .rv{padding:var(--s4) 0;border-bottom:1px solid #262b3a}
-.rv h3{font:700 clamp(58px,17.6vw,120px)/.88 Karantina,Heebo,sans-serif;text-wrap:balance}
-.rv:nth-of-type(2) h3{font-size:clamp(46px,13.6vw,88px)}
+.rv h3{font:900 clamp(2.3rem,10.4vw,5.2rem)/1.04 var(--disp);text-wrap:balance}
+.rv:nth-of-type(2) h3{font-size:clamp(1.9rem,8.4vw,3.9rem)}
 .rv h3 b{color:var(--word);white-space:nowrap}
 .rv:first-of-type h3{text-wrap:wrap}
 .who{display:flex;align-items:center;gap:14px;margin:var(--s3) 0 var(--s2)}
@@ -204,9 +206,9 @@ h2{font-size:var(--h2);line-height:.95}
 /* שאלות: סגורות, ונפתחות בלחיצה */
 .faq{padding:var(--s4) var(--s3) var(--s4);background:#0d1019}
 .faq .in{max-width:900px}
-.faq h2{color:var(--mute);font-size:clamp(34px,10vw,56px);margin-bottom:var(--s2)}
+.faq h2{color:var(--mute);font-size:var(--h3);margin-bottom:var(--s2)}
 .faq details{border-bottom:1px solid #262b3a}
-.faq summary{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:68px;padding:12px 0;font:700 clamp(29px,8.2vw,40px)/1 Karantina,Heebo,sans-serif;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:68px;padding:12px 0;font:900 var(--q)/1.25 var(--disp);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";flex:none;width:12px;height:12px;margin:-6px 0 0 6px;border:solid var(--word);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(225deg);margin-top:8px}
@@ -219,12 +221,12 @@ h2{font-size:var(--h2);line-height:.95}
 .me2{width:min(74vw,330px);margin:0 auto;-webkit-mask:linear-gradient(#000 74%,transparent 98%);mask:linear-gradient(#000 74%,transparent 98%)}
 .me2 img{display:block;width:100%;height:auto}
 .word{position:relative;margin-top:-34px}
-.word h2{font-size:clamp(54px,16.4vw,92px);line-height:.88}
+.word h2{font-size:clamp(2.4rem,11vw,4rem);line-height:1.02}
 .word p{margin-top:var(--s2);color:#d5d9e4}
-.word .sig{margin-top:var(--s1);font:700 34px/1 Karantina,Heebo,sans-serif;color:var(--ink)}
+.word .sig{margin-top:var(--s1);font:900 24px/1 var(--disp);color:var(--ink)}
 .ask{margin-top:var(--s4)}
 .ask fieldset{border:0;padding:0;margin:0 0 var(--s3);min-width:0}
-.ask legend{padding:0;margin-bottom:12px;font:700 32px/1 Karantina,Heebo,sans-serif}
+.ask legend{padding:0;margin-bottom:12px;font:900 22px/1.2 var(--disp)}
 .ask fieldset div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ask label{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ask input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -235,6 +237,7 @@ h2{font-size:var(--h2);line-height:.95}
 .end .btn{width:100%}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:var(--s3) var(--s3) 96px;border-top:1px solid #1d2130;font-size:16px;color:var(--mute)}
 .draft{flex-basis:100%;font-size:15px}
+.legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 20px}.note{margin-top:12px;font-size:16px;line-height:1.5;color:var(--mute)}.note a{color:inherit}
 .foot b{color:var(--ink);margin-inline-end:auto}.foot a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
 @media(min-width:900px){.end .in{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s5);align-items:start}.me2{grid-column:1;grid-row:1;width:100%;max-width:380px}.word{grid-column:1;grid-row:2}.ask{grid-column:2;grid-row:1/3;align-self:center;margin:0}.msg{min-height:4.6em}}
 
@@ -253,7 +256,7 @@ h2{font-size:var(--h2);line-height:.95}
 .sl video{width:100%;height:100%;object-fit:contain;object-position:50% 0;display:block;cursor:pointer}
 .cap{position:absolute;inset:auto 0 0;padding:var(--s6) var(--s3) var(--s3);background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.86) 40%,#000);pointer-events:none}
 .cap .btn{width:100%;pointer-events:auto;margin-top:var(--s2);min-height:54px}
-.cap h3{font:700 38px/1 Karantina,Heebo,sans-serif}
+.cap h3{font:900 25px/1.15 var(--disp)}
 .cap p{line-height:1.45;color:#dfe2ea}
 .res{display:inline-block;margin-bottom:var(--s1);padding:2px 12px;background:var(--ink);color:var(--dark);border-radius:4px}
 .pr{direction:ltr;position:absolute;inset:auto 0 0;height:3px;background:rgba(255,255,255,.2)}.pr i{display:block;height:100%;width:0;background:#fff}
@@ -271,7 +274,7 @@ h2{font-size:var(--h2);line-height:.95}
 
 @media(min-width:900px){
  .nx{bottom:50%;left:calc(50% - 28.125dvh - 76px)}
-    .name{right:max(var(--s5),calc(50vw - 560px));top:var(--s4);font-size:38px}
+    .name{right:max(var(--s5),calc(50vw - 560px));top:var(--s4);font-size:26px}
  .copy{left:auto;right:max(var(--s5),calc(50vw - 560px));bottom:auto;top:50%;margin-top:-190px;width:44vw;max-width:540px;padding:0}
  .copy .btn{width:auto}
  .wall{--w:min(50vw,760px);left:27%;top:50%}
@@ -281,9 +284,11 @@ h2{font-size:var(--h2);line-height:.95}
  .proof{padding:var(--s6) var(--s5)}
  .proof .in{display:grid;grid-template-columns:1fr auto;gap:var(--s5);align-items:center}
  .bx{width:min(38vw,64svh);margin:0}
- .big15{font-size:60px}
+ .big15{font-size:2.8rem}
 }
 </style>
+<script>/* הגופן של דן ברישיון לדומיין שלו בלבד, ולכן הקובץ לא בריפו ונטען רק כשהדף יושב ב-almogedit.com */
+if(/(^|\.)almogedit\.com$/.test(location.hostname))document.write('<style>@font-face{font-family:PloniDisplay;src:url(/fonts/ploni-ultrabold.otf) format("opentype");font-weight:800 900;font-display:swap}<\/style>')</script>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('p0')</script>
 </head>
 <body>
@@ -352,7 +357,7 @@ h2{font-size:var(--h2);line-height:.95}
  <h2>ככה זה לעבוד איתי</h2>
   <article class="rv" data-quote="דן המקצוען! תודה על סרטונים ערוכים ברמה הכי גבוהה שיכולתי לבקש, יצא לי לעבוד המון עם עורכים וגם אני עורך בעצמי אבל כשחיפשתי משהו ברמה גבוהה ופניתי אלייך לא דמיינתי שככה יהיה כיף לעבוד איתך גם כבעל מקצוע וגם כבן אדם נעים שבאמת אכפת לו מהלקוחות שלו, אם זה בזמינות ואם זה בדיוקים ובפרטים הקטנים. היה אכפת לך יותר ממני מהתוצאה. ומי שיעבוד איתך רק ירוויח. תודה ימלך">
    <h3>"היה אכפת לך <b>יותר ממני</b> מהתוצאה"</h3>
-   <div class="who"><img src="img/or-kadosh.jpg" width="64" height="64" alt="" loading="lazy"><div><b>אור קדוש</b><span>הסרטון שלו הביא 15 פניות. הודעה בוואטסאפ</span></div></div>
+   <div class="who"><img src="img/or-kadosh-2.jpg" width="64" height="64" alt="" loading="lazy"><div><b>אור קדוש</b><span>הסרטון שלו הביא 15 פניות. הודעה בוואטסאפ</span></div></div>
    <p class="full">דן המקצוען! תודה על סרטונים ערוכים ברמה הכי גבוהה שיכולתי לבקש, <strong>יצא לי לעבוד המון עם עורכים וגם אני עורך בעצמי</strong> אבל כשחיפשתי משהו ברמה גבוהה ופניתי אלייך לא דמיינתי שככה יהיה כיף לעבוד איתך גם כבעל מקצוע וגם כבן אדם נעים שבאמת אכפת לו מהלקוחות שלו, אם זה בזמינות ואם זה בדיוקים ובפרטים הקטנים. היה אכפת לך יותר ממני מהתוצאה. ומי שיעבוד איתך רק ירוויח. תודה ימלך</p>
    <button type="button" class="more" aria-expanded="false">להמלצה המלאה</button>
   </article>
@@ -389,16 +394,17 @@ h2{font-size:var(--h2);line-height:.95}
    <label><input type="radio" name="b" value="עדיין אין לי רעיון או צילום."><span>עוד כלום</span></label></div></fieldset>
   <p class="msg" aria-live="polite"><b>ההודעה שלך:</b> <span id="msg">היי דן, הגעתי מהאתר. אשמח לדבר על סרטון לעסק שלי.</span></p>
   <a class="btn" id="send" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99.">לשלוח לדן בוואטסאפ</a>
+  <p class="note">ההודעה נשלחת לדן בוואטסאפ. מה קורה עם הפרטים: <a href="privacy.html">מדיניות פרטיות</a></p>
  </div>
 </div></section>
 </main>
-<footer class="foot"><img src="img/logo-s.webp" width="48" height="48" alt=""><b>דן אלמוג</b><a href="https://www.instagram.com/danalmog.edit" dir="ltr">@danalmog.edit</a><a href="mailto:danalmog4@gmail.com" dir="ltr">danalmog4@gmail.com</a><p class="draft">סקיצה שהכין Next Point. זה לא האתר הרשמי של העסק.</p></footer>
+<footer class="foot"><img src="img/logo-s.webp" width="48" height="48" alt=""><b>דן אלמוג</b><a href="https://www.instagram.com/danalmog.edit" dir="ltr">@danalmog.edit</a><a href="mailto:danalmog4@gmail.com" dir="ltr">danalmog4@gmail.com</a><nav class="legal" aria-label="מידע משפטי"><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a></nav><p class="draft">סקיצה שהכין Next Point. זה לא האתר הרשמי של העסק.</p></footer>
 <div class="glow" id="glow" aria-hidden="true"></div>
 <a class="wf off" id="wf" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." aria-label="לשלוח לדן הודעה בוואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>וואטסאפ</a>
 <!-- הצפייה בעבודות: מסך מלא, מחליקים למעלה בין הסרטונים. נפתח מהפתיחה, מהכרטיסים סביב דן ומה-15 -->
 <dialog class="vw" id="vw" aria-label="סרטונים שערכתי">
  <div class="bar"><span>סרטונים שערכתי</span><span id="cnt" dir="ltr">1 / 4</span><button type="button" id="vx" aria-label="לסגור"></button></div>
- <div class="rail" id="rail" tabindex="0">
+ <div class="rail" id="rail" tabindex="0" role="region" aria-label="הסרטונים. חצים למעלה ולמטה להחלפה, רווח לעצירה">
   <article class="sl"><video src="v/w2.mp4" poster="img/k1.jpg" playsinline loop preload="none" aria-label="פרסומת לקורס AI"></video><i class="ps" aria-hidden="true"></i>
    <div class="cap"><b class="res">15 פניות מהסרטון הזה</b><h3>פרסומת לקורס AI</h3><p>כתוביות, החלפת רקע ואייקונים מונפשים.</p><a class="btn" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A4%D7%A8%D7%A1%D7%95%D7%9E%D7%AA%20%D7%9C%D7%A7%D7%95%D7%A8%D7%A1%2C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99.">רוצה סרטון כזה לעסק שלי</a></div><div class="pr"><i></i></div></article>
   <article class="sl"><video src="v/w1.mp4" poster="img/k2.jpg" playsinline loop preload="none" aria-label="פרומו לסטודיו כושר"></video><i class="ps" aria-hidden="true"></i>
@@ -577,7 +583,7 @@ h2{font-size:var(--h2);line-height:.95}
  document.getElementById('vx').onclick=function(){V.close()};
  function go(i){L.scrollTo({top:i*L.clientHeight,behavior:'smooth'})}
  document.getElementById('nx').onclick=function(){go(cur===S.length-1?0:cur+1)};
- V.addEventListener('keydown',function(e){var d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();if(S[cur+d])go(cur+d)}});
+ V.addEventListener('keydown',function(e){if(e.key===' '&&e.target===L){e.preventDefault();vid(cur).click();return}var d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();if(S[cur+d])go(cur+d)}});
  var t;L.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){if(V.open)show(Math.round(L.scrollTop/L.clientHeight))},90)},{passive:true});
  addEventListener('resize',function(){if(V.open&&cur>=0)L.scrollTop=cur*L.clientHeight});
  S.forEach(function(s){var v=s.querySelector('video'),b=s.querySelector('.pr i');
