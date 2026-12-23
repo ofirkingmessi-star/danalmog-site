@@ -117,6 +117,11 @@ h1 b{color:var(--word);font-weight:700}
 @media(prefers-reduced-motion:reduce){.card,.me{transition:none!important}}
 
 .in{max-width:1120px;margin:0 auto}
+/* הנקודה הכחולה שמתלווה לעכבר ולאצבע. GLOW בקוד קובע כמה היא רכה בתנועה */
+.glow{position:fixed;left:0;top:0;z-index:40;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .45s;will-change:transform;mix-blend-mode:screen;background:radial-gradient(circle,rgba(111,155,255,.6) 0,rgba(90,138,255,.46) 5%,rgba(63,116,245,.25) 14%,rgba(47,107,240,.11) 34%,rgba(47,107,240,0) 68%)}
+.glow.on{opacity:1}
+.glow.tch{width:210px;height:210px;margin:-105px 0 0 -105px}
+@media(prefers-reduced-motion:reduce){.glow{display:none}}
 .skip{position:absolute;right:-9999px;z-index:99}.skip:focus{right:16px;top:12px;background:#fff;color:#111;padding:10px 16px;outline:3px solid var(--acc)}
 main:focus{outline:0}
 /* עצירת התנועה: אותו כפתור בפתיחה, ליד דן ובלפני ואחרי. כל אחד עוצר את כל הדף */
@@ -387,6 +392,7 @@ h2{font-size:var(--h2);line-height:.95}
 </div></section>
 </main>
 <footer class="foot"><img src="img/logo-s.webp" width="48" height="48" alt=""><b>דן אלמוג</b><a href="https://www.instagram.com/danalmog.edit" dir="ltr">@danalmog.edit</a><a href="mailto:danalmog4@gmail.com" dir="ltr">danalmog4@gmail.com</a><p class="draft">סקיצה שהכין Next Point. זה לא האתר הרשמי של העסק.</p></footer>
+<div class="glow" id="glow" aria-hidden="true"></div>
 <a class="wf off" id="wf" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." aria-label="לשלוח לדן הודעה בוואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>וואטסאפ</a>
 <!-- הצפייה בעבודות: מסך מלא, מחליקים למעלה בין הסרטונים. נפתח מהפתיחה, מהכרטיסים סביב דן ומה-15 -->
 <dialog class="vw" id="vw" aria-label="סרטונים שערכתי">
@@ -418,6 +424,27 @@ h2{font-size:var(--h2);line-height:.95}
  if('IntersectionObserver' in window){
   if(!RM)(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){var on=e.intersectionRatio>.05;(e.target.id==='scene'?[bg]:[o,wa]).forEach(function(v){if(v)on?play(v):v.pause()})})},{threshold:[0,.05,.3]});io.observe(document.querySelector('.hero'));io.observe(document.getElementById('scene'))})();
  }
+})();
+/* הנקודה הכחולה: רודפת בעדינות אחרי העכבר או האצבע, ונעלמת כשמרימים. האנימציה רצה רק כשיש תנועה */
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var GLOW=.16; // קטן יותר = רכה ואיטית יותר
+ var g=document.getElementById('glow'),x=0,y=0,tx=0,ty=0,on=false,run=false,last=0,sy=scrollY,touch=0;
+ function step(n){
+  var k=1-Math.pow(1-GLOW,Math.min(50,n-last)/16.7);last=n;x+=(tx-x)*k;y+=(ty-y)*k;
+  g.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)';
+  if(Math.abs(tx-x)+Math.abs(ty-y)>.3)requestAnimationFrame(step);else run=false;
+ }
+ function go(){if(!run){run=true;last=performance.now();requestAnimationFrame(step)}}
+ function to(a,b,t){tx=a;ty=b;if(!on){on=true;x=a;y=b;g.classList.toggle('tch',t);g.classList.add('on')}go()}
+ function hide(){on=false;g.classList.remove('on')}
+ addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&Date.now()-touch>800)to(e.clientX,e.clientY,false)},{passive:true});
+ document.documentElement.addEventListener('mouseleave',hide);
+ // באצבע: touchmove ממשיך להגיע גם בזמן גלילה
+ ['touchstart','touchmove'].forEach(function(n){addEventListener(n,function(e){touch=Date.now();var t=e.touches[0];if(n==='touchstart')on=false;to(t.clientX,t.clientY,true)},{passive:true})});
+ ['touchend','touchcancel'].forEach(function(n){addEventListener(n,function(){touch=Date.now();hide()},{passive:true})});
+ // גלגלת: הדף מושך אותה קצת איתו, והיא חוזרת לעכבר
+ addEventListener('scroll',function(){var d=scrollY-sy;sy=scrollY;if(on&&!g.classList.contains('tch')){y-=Math.max(-26,Math.min(26,d*.3));y=Math.max(ty-70,Math.min(ty+70,y));go()}},{passive:true});
 })();
 /* עצירת התנועה בכל הדף. הסרטונים במסך העבודות לא מושפעים, כי שם המבקר בחר לצפות */
 (function(){
