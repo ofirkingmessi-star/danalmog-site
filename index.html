@@ -123,10 +123,6 @@ h1 b{color:var(--word);font-weight:inherit}
 @media(prefers-reduced-motion:reduce){.card,.me{transition:none!important}}
 
 .in{max-width:1120px;margin:0 auto}
-/* הנקודה הכחולה: תמיד על המסך. ::before הוא הנקודה, והרקע הוא ההילה הרכה סביבה */
-.glow{position:fixed;left:0;top:0;z-index:40;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s;will-change:transform;background:radial-gradient(circle,rgba(79,131,255,.42) 0,rgba(63,116,245,.24) 22%,rgba(47,107,240,.09) 45%,rgba(47,107,240,0) 70%)}
-.glow::before{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:radial-gradient(circle,#a9c4ff 0,#6f9bff 45%,rgba(79,131,255,.75) 72%,rgba(79,131,255,0) 100%)}
-.glow.on{opacity:.9}
 .skip{position:absolute;right:-9999px;z-index:99}.skip:focus{right:16px;top:12px;background:#fff;color:#111;padding:10px 16px;outline:3px solid var(--acc)}
 main:focus{outline:0}
 /* עצירת התנועה: אותו כפתור בפתיחה, ליד דן ובלפני ואחרי. כל אחד עוצר את כל הדף */
@@ -402,7 +398,6 @@ if(/(^|\.)almogedit\.com$/.test(location.hostname))document.write('<style>@font-
 </div></section>
 </main>
 <footer class="foot"><img src="img/logo-s.webp" width="48" height="48" alt=""><b>דן אלמוג</b><a href="https://www.instagram.com/danalmog.edit" dir="ltr">@danalmog.edit</a><a href="mailto:danalmog4@gmail.com" dir="ltr">danalmog4@gmail.com</a><nav class="legal" aria-label="מידע משפטי"><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a></nav><p class="draft">סקיצה שהכין Next Point. זה לא האתר הרשמי של העסק.</p></footer>
-<div class="glow" id="glow" aria-hidden="true"></div>
 <a class="wf off" id="wf" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." aria-label="לשלוח לדן הודעה בוואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>וואטסאפ</a>
 <!-- הצפייה בעבודות: מסך מלא, מחליקים למעלה בין הסרטונים. נפתח מהפתיחה, מהכרטיסים סביב דן ומה-15 -->
 <dialog class="vw" id="vw" aria-label="סרטונים שערכתי">
@@ -434,28 +429,6 @@ if(/(^|\.)almogedit\.com$/.test(location.hostname))document.write('<style>@font-
  if('IntersectionObserver' in window){
   if(!RM)(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){var on=e.intersectionRatio>.05;(e.target.id==='scene'?[bg]:[o,wa]).forEach(function(v){if(v)on?play(v):v.pause()})})},{threshold:[0,.05,.3]});io.observe(document.querySelector('.hero'));io.observe(document.getElementById('scene'))})();
  }
-})();
-/* הנקודה הכחולה: תמיד על המסך. הולכת אחרי העכבר או האצבע, והגלילה מושכת אותה והיא חוזרת ברכות */
-(function(){
- var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var GLOW=RM?1:.13,PULL=RM?0:.5; // GLOW: קטן יותר = רכה ואיטית יותר. PULL: כמה הגלילה מושכת אותה
- var D=document.documentElement,moved=false,g=document.getElementById('glow'),x=0,y=0,tx=0,ty=0,rest=0,run=false,last=0,sy=scrollY,touch=0;
- function put(){g.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)'}
- function step(n){
-  var k=1-Math.pow(1-GLOW,Math.max(0,Math.min(50,n-last))/16.7);last=n;x+=(tx-x)*k;y+=(ty-y)*k;put();
-  if(Math.abs(tx-x)+Math.abs(ty-y)>.3)requestAnimationFrame(step);else run=false;
- }
- function go(){if(!run){run=true;last=performance.now()-16;requestAnimationFrame(step)}}
- function to(a,b){moved=true;tx=Math.max(16,Math.min(D.clientWidth-16,a));ty=Math.max(16,Math.min(D.clientHeight-16,b));go()}
- // נכנסת אחרי האנימציה המוקדמת, במקום ריק בפתיחה
- function home(){var w=D.clientWidth<900;x=tx=D.clientWidth*(w?.2:.6);y=ty=D.clientHeight*(w?.78:.86);put()}
- (function show(){if(D.classList.contains('p0'))setTimeout(show,120);else{if(!moved)home();g.classList.add('on')}})();
- addEventListener('mousemove',function(e){if(Date.now()-touch>800)to(e.clientX,e.clientY)},{passive:true});
- // באצבע: קצת מעליה ולצד, כדי שהאצבע לא תסתיר. שנייה אחרי שמרימים היא גולשת לשוליים, כדי לא לשבת על הטקסט
- ['touchstart','touchmove'].forEach(function(n){addEventListener(n,function(e){touch=Date.now();clearTimeout(rest);var t=e.touches[0];to(t.clientX-34,t.clientY-58)},{passive:true})});
- ['touchend','touchcancel'].forEach(function(n){addEventListener(n,function(){touch=Date.now();clearTimeout(rest);rest=setTimeout(function(){to(16,Math.max(120,Math.min(D.clientHeight-130,ty)))},1000)},{passive:true})});
- addEventListener('scroll',function(){var d=scrollY-sy;sy=scrollY;if(!PULL)return;y=Math.max(ty-130,Math.min(ty+130,y-Math.max(-60,Math.min(60,d*PULL))));go()},{passive:true});
- addEventListener('resize',function(){if(moved)to(tx,ty);else home()});
 })();
 /* עצירת התנועה בכל הדף. הסרטונים במסך העבודות לא מושפעים, כי שם המבקר בחר לצפות */
 (function(){
