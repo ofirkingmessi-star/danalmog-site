@@ -99,6 +99,7 @@ h1 b{color:var(--word);font-weight:700}
 .me{position:absolute;left:0;top:calc(var(--d)*.1);width:100%;height:auto;z-index:50;-webkit-mask:linear-gradient(#000 78%,transparent 99%);mask:linear-gradient(#000 78%,transparent 99%)}
 .card{cursor:pointer;position:absolute;left:50%;top:calc(var(--d)*.65);width:calc(var(--d)*.33);aspect-ratio:9/16;margin:calc(var(--d)*-.293) 0 0 calc(var(--d)*-.165);border-radius:calc(var(--d)*.032);background:#15171f url(img/wall.jpg);background-size:313.4% 307.6%;box-shadow:0 12px 34px rgba(0,0,0,.55);will-change:transform}
 .scene p{color:var(--mute);max-width:26em;margin:var(--s1) auto 0;line-height:1.5;text-wrap:balance}
+.scene p strong{color:var(--ink)}
 .scene h2,.scene p{position:relative;z-index:120}
 /* התהליך בשורה אחת, מימין לשמאל. העריכה גדולה כי היא העיקר אצל דן */
 .way{position:relative;z-index:120;list-style:none;padding:0;max-width:560px;margin:var(--s3) auto 0;display:flex;align-items:center;gap:12px;font:700 30px/1 Karantina,Heebo,sans-serif;white-space:nowrap}
@@ -155,7 +156,8 @@ h2{font-size:var(--h2);line-height:.95}
 .flow{padding:0 var(--s3);background:var(--bg);height:230vh;height:230svh} /* 130 מתוכם הם הגלילה שמקדמת את השלבים */
 .flow .in{max-width:760px;position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center}
 @media(max-height:560px){.flow{height:auto;padding-block:var(--s4)}.flow .in{position:static;height:auto}}
-.flow h2{font-size:clamp(38px,11.7vw,84px);line-height:.9;margin-bottom:var(--s3);white-space:nowrap}
+.flow h2{font-size:clamp(38px,11.7vw,58px);line-height:.95;margin-bottom:var(--s3);text-wrap:balance}
+.flow h2 small{display:block;margin-top:10px;font-size:.62em;line-height:1;color:var(--mute)}
 .steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);--n:50px}
 .steps::before,.steps::after{content:"";position:absolute;top:calc(var(--n)/2 - 2px);right:16.67%;left:16.67%;height:4px;border-radius:2px;background:#232838}
 .steps::after{background:linear-gradient(270deg,var(--acc),var(--word));transform-origin:right;transform:scaleX(var(--g,0))}
@@ -175,7 +177,7 @@ h2{font-size:var(--h2);line-height:.95}
 .vz canvas{display:block;width:100%;height:100%;object-fit:cover}
 .say{display:flex;align-items:center;height:100%;padding:8px;font-weight:700;font-size:17px;line-height:1.35;color:var(--ink);text-align:center}
 .flow .btn{width:100%}
-@media(min-width:900px){.steps{--n:64px}.steps i{font-size:42px}.st{padding:var(--s3);gap:var(--s4)}.st p{font-size:20px}.say{font-size:22px;padding:18px}.flow .btn{align-self:flex-start}.st{grid-template-columns:1fr min(230px,27svh)}}
+@media(min-width:900px){.steps{--n:64px}.steps i{font-size:42px}.st{padding:var(--s3);gap:var(--s4)}.st p{font-size:20px}.say{font-size:22px;padding:18px}.flow .btn{align-self:flex-start}.st{grid-template-columns:1fr min(230px,23svh)}}
 
 /* המלצות: המשפט החזק בענק, מי אמר, והטקסט המלא בלחיצה */
 .says{padding:var(--s5) var(--s3);background:#0d1019}
@@ -314,11 +316,11 @@ h2{font-size:var(--h2);line-height:.95}
   <img class="me" src="img/dan.webp" alt="" width="820" height="807">
  </div>
  <h2>נעים להכיר, אני דן</h2>
- <p>עורך סרטונים לבעלי עסקים. מהרעיון הראשון ועד סרטון שמביא לך פניות, אנחנו עובדים ביחד.</p>
+ <p>עורך סרטונים לבעלי עסקים. <strong>עריכה יפה לא מספיקה לי.</strong> הסרטון צריך לגרום למישהו לשלוח לך הודעה. לכן זה מתחיל בתסריט שכותבים ביחד, ונגמר בסרטון שנבנה להביא לך פניות.</p>
  <ol class="way"><li>רעיון</li><li>תסריט ובימוי</li><li class="big">עריכה</li></ol>
 </section>
 <section class="proof" id="proof"><div class="in">
- <h2 class="big15">סרטון אחד שערכתי הביא <b>15 פניות</b> לבעל עסק</h2>
+ <h2 class="big15">איך סרטון שערכתי לבעל עסק הביא לו <b>15 פניות</b></h2>
  <div class="bx"><div class="ba" id="ba" role="slider" tabindex="0" aria-label="לפני ואחרי העריכה" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
   <canvas width="540" height="675"></canvas>
   <video id="bv" src="v/ba.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" style="position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01"></video>
@@ -331,16 +333,16 @@ h2{font-size:var(--h2);line-height:.95}
 </div>
 </section>
 <section class="flow" id="flow"><div class="in">
- <h2>מרעיון לסרטון ב-3 שלבים</h2>
+ <h2>מה קורה אחרי ששלחת לי הודעה <small>מרעיון לסרטון ב-3 שלבים</small></h2>
  <div class="steps" id="steps">
   <button type="button" aria-controls="s1"><i>1</i>רעיון</button><button type="button" aria-controls="s2"><i>2</i>תסריט ובימוי</button><button type="button" aria-controls="s3"><i>3</i>עריכה</button>
  </div>
  <div class="pan" id="pan">
-  <div class="st now" id="s1"><div><p class="q">אין לך מושג על מה לעשות סרטון?</p><p>עולים לשיחה, ומוצאים מה הלקוחות שלך צריכים לשמוע.</p></div>
+  <div class="st now" id="s1"><div><p class="q">שיחה על העסק שלך</p><p>מבינים מי הלקוחות שלך ומה הם צריכים לשמוע. משם יוצא הרעיון לסרטון.</p></div>
    <figure class="vz"><div class="say">"רוב האנשים פותחים איזשהו כלי של AI, מנסים 5 דקות, מתבלבלים, מתייאשים"</div></figure></div>
-  <div class="st" id="s2"><div><p class="q">המילים נעלמות מול המצלמה?</p><p>כותבים את התסריט ביחד. בשיחה אני מסביר איך לעמוד, איך לדבר ואיך לצלם.</p></div>
+  <div class="st" id="s2"><div><p class="q">תסריט שכותבים ביחד</p><p>כל משפט כתוב לפני שמצלמים. בשיחה אני מסביר איך לעמוד, איך לדבר ואיך לצלם.</p></div>
    <figure class="vz"><canvas width="360" height="640" data-half="0"></canvas></figure></div>
-  <div class="st" id="s3"><div><p class="q">גוללים לך הלאה אחרי שנייה?</p><p>כתוביות, אנימציה וסאונד הופכים את אותו משפט לסרטון שרוצים לראות עד הסוף.</p></div>
+  <div class="st" id="s3"><div><p class="q">עריכה עד הפרט הקטן</p><p>כתוביות, אנימציה וסאונד. משמאל: אותו משפט מהתסריט, אחרי העריכה.</p></div>
    <figure class="vz"><canvas width="360" height="640" data-half="1"></canvas></figure></div>
  </div>
  <a class="btn" href="https://wa.me/972553055738?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99.">להתחיל מהרעיון שלי</a>
