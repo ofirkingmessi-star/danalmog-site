@@ -1,4 +1,4 @@
-# בונה את הזיפ הסופי ל-almogedit.com (Cloudflare Pages, גרירה): python3 _src/release.py יעד.zip
+# בונה את הזיפ הסופי ל-almogedit.com (Cloudflare, גרירה. עובד גם ב-Workers וגם ב-Pages): python3 _src/release.py יעד.zip
 # ההבדל מהסקיצה ב-GitHub: כתובות, שורת האחסון, בלי noindex ובלי שורת הסקיצה, עמוד 404, ורק קבצים שבשימוש
 import re,sys,zipfile,pathlib
 R=pathlib.Path(__file__).resolve().parent.parent;U='https://almogedit.com/'
@@ -14,6 +14,8 @@ for n in ('index.html','accessibility.html','privacy.html'):
     if n=='index.html':
         s=s.replace('https://ofirkingmessi-star.github.io/danalmog-site/',U)
         s=sub(s,'<link rel="icon"','<link rel="canonical" href="'+U+'">\n<link rel="icon"')
+        s=sub(s,'<script>\n(function(){\n var R=document.documentElement,o=','<script>\n'+(R/'_src/ios.js').read_text(encoding='utf-8')+'</script>\n<script>\n(function(){\n var R=document.documentElement,o=')
+        s=sub(s,'</style>\n<script>','.sl.mute::after{content:"נגיעה מפעילה קול";position:absolute;top:76px;left:50%;transform:translateX(-50%);padding:6px 16px;border-radius:20px;background:rgba(0,0,0,.65);font-weight:700;white-space:nowrap;pointer-events:none}\n</style>\n<script>')
         s=s.replace('.draft{flex-basis:100%;font-size:15px}\n','')
     if n=='privacy.html':
         s,k=re.subn(r'<li><strong>GitHub Pages\.</strong>.*?</li>','<li><strong>Cloudflare.</strong> האתר מאוחסן ומוגש דרך Cloudflare. כמו כל שירות אחסון, היא מעבדת נתונים טכניים של הגלישה, כגון כתובת IP, סוג הדפדפן ומועד הבקשה, לצורך הגשת הדפים, אבטחה ומניעת שימוש לרעה. אינני משתמש בנתונים אלה כדי לזהות מבקרים.</li>',s);assert k==1
@@ -28,6 +30,5 @@ used=set(re.findall(r'(?:img|v|fonts)/[\w.-]+\.(?:jpg|webp|png|mp4|woff2)',''.jo
 out=pathlib.Path(sys.argv[1])
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
     for n,s in P.items():z.writestr(n,s)
-    z.write(R/'_src/_worker.js','_worker.js');z.writestr('_routes.json','{"version":1,"include":["/v/*"],"exclude":[]}')
     for f in sorted(used):z.write(R/f,f,zipfile.ZIP_STORED if not f.endswith('html') else None)
 print(out,out.stat().st_size,len(P)+len(used))
